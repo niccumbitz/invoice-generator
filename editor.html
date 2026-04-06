@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor — EN</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1a2744;--orange:#e8622a;--orange-light:#f07848;--cream:#f8f6f1;--gray:#6b7280;--gray-light:#e5e7eb;--green:#16a34a;--red:#dc2626;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);}
+  nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .nav-logo{width:36px;height:36px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;color:white;font-size:16px;}
+  .nav-title{color:white;font-size:16px;font-weight:500;}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;border:none;text-decoration:none;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+  .btn-primary{background:var(--orange);color:white;}
+  .btn-primary:hover{background:var(--orange-light);}
+  .btn-secondary{background:rgba(255,255,255,0.1);color:white;}
+  .btn-secondary:hover{background:rgba(255,255,255,0.2);}
+  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--gray-light);}
+  .btn-ghost:hover{border-color:var(--navy);}
+  .btn-sm{padding:5px 10px;font-size:12px;}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.5rem;}
+  .editor-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;gap:1rem;flex-wrap:wrap;}
+  .doc-meta{display:flex;align-items:center;gap:12px;}
+  .doc-number-display{font-family:'DM Serif Display',serif;font-size:1.5rem;}
+  .doc-type-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;}
+  .doc-type-badge.invoice{background:#dbeafe;color:#1d4ed8;}
+  .doc-type-badge.estimate{background:#fef3c7;color:#92400e;}
+  .header-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .section{background:white;border-radius:12px;border:1px solid var(--gray-light);padding:1.5rem;margin-bottom:1.25rem;}
+  .section-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--gray);margin-bottom:1rem;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .form-group{margin-bottom:1rem;}
+  .form-group:last-child{margin-bottom:0;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px;}
+  input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid var(--gray-light);border-radius:7px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.15s;color:var(--navy);background:white;}
+  input:focus,select:focus,textarea:focus{border-color:var(--navy);}
+  textarea{resize:vertical;}
+
+  /* LINE ITEMS */
+  .line-items-table{width:100%;border-collapse:collapse;margin-bottom:1rem;}
+  .line-items-table th{text-align:left;font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.06em;padding:8px 10px;border-bottom:2px solid var(--gray-light);}
+  .line-items-table td{padding:8px 6px;vertical-align:top;}
+  .line-items-table td input{padding:7px 10px;}
+  .li-desc{width:45%;}
+  .li-qty{width:15%;}
+  .li-price{width:20%;}
+  .li-total{width:15%;text-align:right;font-weight:600;padding-top:14px!important;font-size:14px;}
+  .li-del{width:5%;text-align:center;}
+  .del-btn{background:none;border:none;cursor:pointer;color:var(--gray);font-size:18px;line-height:1;padding:6px;}
+  .del-btn:hover{color:var(--red);}
+  .totals-row{display:flex;justify-content:flex-end;margin-top:0.5rem;}
+  .totals-box{min-width:240px;}
+  .total-line{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .total-line:last-child{border-bottom:none;font-weight:700;font-size:16px;padding-top:10px;}
+  .add-line-btn{background:none;border:1.5px dashed var(--gray-light);border-radius:7px;width:100%;padding:10px;color:var(--gray);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+  .add-line-btn:hover{border-color:var(--navy);color:var(--navy);}
+  .terms-hint{font-size:12px;color:var(--gray);margin-top:6px;}
+  .status-toggle{display:flex;align-items:center;gap:10px;}
+  .toggle{position:relative;width:44px;height:24px;}
+  .toggle input{opacity:0;width:0;height:0;}
+  .slider{position:absolute;cursor:pointer;inset:0;background:var(--gray-light);border-radius:24px;transition:0.2s;}
+  .slider:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:0.2s;}
+  input:checked+.slider{background:var(--green);}
+  input:checked+.slider:before{transform:translateX(20px);}
+  .toast{position:fixed;bottom:2rem;right:2rem;background:var(--navy);color:white;padding:12px 20px;border-radius:8px;font-size:14px;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:999;}
+  .toast.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">EN</div>
+    <span class="nav-title">Eric Niccum — Contractor</span>
+  </a>
+  <div style="display:flex;gap:8px;">
+    <a href="index.html" class="btn btn-secondary">← Back</a>
+    <button class="btn btn-secondary" onclick="saveDoc()">Save</button>
+    <a id="preview-btn" href="#" target="_blank" class="btn btn-primary">Preview & Print →</a>
+  </div>
+</nav>
+
+<main>
+  <div class="editor-header">
+    <div class="doc-meta">
+      <span class="doc-number-display" id="doc-number-display"></span>
+      <span class="doc-type-badge" id="doc-type-badge"></span>
+    </div>
+    <div class="header-actions">
+      <div id="paid-toggle-wrap" style="display:none;align-items:center;gap:8px;">
+        <span style="font-size:13px;font-weight:500">Mark as Paid</span>
+        <label class="toggle"><input type="checkbox" id="paid-toggle" onchange="togglePaid()"><span class="slider"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Document Details</div>
+    <div class="form-row">
+      <div class="form-group"><label>Client</label>
+        <select id="e-client" onchange="autosave()"></select>
+      </div>
+      <div class="form-group"><label>Date</label>
+        <input type="date" id="e-date" onchange="autosave()">
+      </div>
+    </div>
+    <div class="form-group"><label>Document Number</label>
+      <input type="text" id="e-number" onchange="autosave()">
+    </div>
+    <div class="form-group"><label>Notes / Description</label>
+      <textarea id="e-notes" rows="2" placeholder="Optional notes for this document..." oninput="autosave()"></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Line Items</div>
+    <table class="line-items-table">
+      <thead>
+        <tr>
+          <th class="li-desc">Description</th>
+          <th class="li-qty">Qty / Hrs</th>
+          <th class="li-price">Unit Price</th>
+          <th class="li-total">Total</th>
+          <th class="li-del"></th>
+        </tr>
+      </thead>
+      <tbody id="line-items-body"></tbody>
+    </table>
+    <button class="add-line-btn" onclick="addLineItem()">+ Add Line Item</button>
+    <div class="totals-row">
+      <div class="totals-box">
+        <div class="total-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="total-line"><span><strong>Total</strong></span><span id="grand-total"><strong>$0.00</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Terms & Conditions</div>
+    <textarea id="e-terms" rows="4" oninput="autosave()" placeholder="Leave blank to use default terms from Settings..."></textarea>
+    <div class="terms-hint">Leave blank to use the default terms set in Settings. Enter text here to override for this document only.</div>
+  </div>
+</main>
+
+<div class="toast" id="toast">Saved ✓</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const docId = params.get('id');
+let doc = null;
+
+function getData() {
+  return {
+    docs: JSON.parse(localStorage.getItem('en_docs') || '[]'),
+    clients: JSON.parse(localStorage.getItem('en_clients') || '[]'),
+    settings: JSON.parse(localStorage.getItem('en_settings') || '{}')
+  };
+}
+
+function load() {
+  const { docs, clients } = getData();
+  doc = docs.find(d => d.id === docId);
+  if (!doc) { alert('Document not found.'); history.back(); return; }
+
+  document.getElementById('doc-number-display').textContent = doc.number;
+  const badge = document.getElementById('doc-type-badge');
+  badge.textContent = doc.type; badge.className = 'doc-type-badge ' + doc.type;
+  document.getElementById('preview-btn').href = 'preview.html?id=' + docId;
+
+  // Client select
+  const sel = document.getElementById('e-client');
+  sel.innerHTML = '<option value="">— Select client —</option>' + clients.map(c => `<option value="${c.id}"${c.id === doc.clientId ? ' selected' : ''}>${c.name}</option>`).join('');
+
+  document.getElementById('e-date').value = doc.date || '';
+  document.getElementById('e-number').value = doc.number || '';
+  document.getElementById('e-notes').value = doc.notes || '';
+  document.getElementById('e-terms').value = doc.termsOverride || '';
+
+  if (doc.type === 'invoice') {
+    const wrap = document.getElementById('paid-toggle-wrap');
+    wrap.style.display = 'flex';
+    document.getElementById('paid-toggle').checked = doc.status === 'paid';
+  }
+
+  renderLineItems();
+}
+
+function renderLineItems() {
+  const tbody = document.getElementById('line-items-body');
+  const items = doc.lineItems || [];
+  tbody.innerHTML = items.map((item, i) => `
+    <tr>
+      <td class="li-desc"><input type="text" value="${escHtml(item.desc || '')}" placeholder="Description of work..." oninput="updateItem(${i},'desc',this.value)"></td>
+      <td class="li-qty"><input type="number" value="${item.qty || ''}" placeholder="1" min="0" step="0.5" oninput="updateItem(${i},'qty',this.value)"></td>
+      <td class="li-price"><input type="number" value="${item.price || ''}" placeholder="0.00" min="0" step="0.01" oninput="updateItem(${i},'price',this.value)"></td>
+      <td class="li-total">${fmt((item.qty||0)*(item.price||0))}</td>
+      <td class="li-del"><button class="del-btn" onclick="removeItem(${i})">×</button></td>
+    </tr>`).join('');
+  updateTotals();
+}
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(n) { return '$' + Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+function updateItem(i, key, val) {
+  if (!doc.lineItems[i]) return;
+  doc.lineItems[i][key] = key === 'qty' || key === 'price' ? parseFloat(val) || 0 : val;
+  updateTotals();
+  scheduleSave();
+}
+
+function updateTotals() {
+  const total = (doc.lineItems || []).reduce((s, i) => s + (i.qty||0)*(i.price||0), 0);
+  document.getElementById('subtotal').textContent = fmt(total);
+  document.getElementById('grand-total').innerHTML = '<strong>' + fmt(total) + '</strong>';
+  // Refresh row totals
+  const rows = document.querySelectorAll('#line-items-body tr');
+  rows.forEach((row, i) => {
+    const item = doc.lineItems[i];
+    if (item) row.querySelector('.li-total').textContent = fmt((item.qty||0)*(item.price||0));
+  });
+}
+
+function addLineItem() {
+  if (!doc.lineItems) doc.lineItems = [];
+  doc.lineItems.push({ desc: '', qty: 1, price: 0 });
+  renderLineItems();
+  scheduleSave();
+}
+
+function removeItem(i) {
+  doc.lineItems.splice(i, 1);
+  renderLineItems();
+  scheduleSave();
+}
+
+function togglePaid() {
+  doc.status = document.getElementById('paid-toggle').checked ? 'paid' : 'unpaid';
+  scheduleSave();
+}
+
+let saveTimer = null;
+function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveDoc, 800); }
+
+function autosave() {
+  doc.clientId = document.getElementById('e-client').value;
+  doc.date = document.getElementById('e-date').value;
+  doc.number = document.getElementById('e-number').value;
+  doc.notes = document.getElementById('e-notes').value;
+  doc.termsOverride = document.getElementById('e-terms').value;
+  scheduleSave();
+}
+
+function saveDoc() {
+  doc.clientId = document.getElementById('e-client').value;
+  doc.date = document.getElementById('e-date').value;
+  doc.number = document.getElementById('e-number').value;
+  doc.notes = document.getElementById('e-notes').value;
+  doc.termsOverride = document.getElementById('e-terms').value;
+  const { docs } = getData();
+  const idx = docs.findIndex(d => d.id === doc.id);
+  if (idx >= 0) docs[idx] = doc; else docs.push(doc);
+  localStorage.setItem('en_docs', JSON.stringify(docs));
+  const t = document.getElementById('toast');
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+load();
+</script>
+</body>
+</html>
