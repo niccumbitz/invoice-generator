@@ -4,286 +4,326 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Document Preview — EN</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#1a2744;--orange:#e8622a;--cream:#f8f6f1;--gray:#6b7280;--gray-light:#e5e7eb;}
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'DM Sans',sans-serif;background:#e8e8e4;color:var(--navy);}
+  :root {
+    --navy: #1e2d4a;
+    --teal: #2a6b7c;
+    --orange: #e8622a;
+    --gray: #6b7280;
+    --gray-light: #e5e7eb;
+    --cream: #fdf9f4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Outfit', sans-serif; background: #d4d4d0; color: var(--navy); }
 
-  /* SCREEN TOOLBAR */
-  .toolbar{background:var(--navy);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;}
-  .toolbar-left{display:flex;align-items:center;gap:12px;}
-  .tb-logo{width:32px;height:32px;background:var(--orange);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;color:white;font-size:14px;}
-  .tb-title{color:white;font-size:14px;font-weight:500;}
-  .toolbar-right{display:flex;gap:8px;}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;text-decoration:none;font-family:'DM Sans',sans-serif;}
-  .btn-secondary{background:rgba(255,255,255,0.1);color:white;}
-  .btn-secondary:hover{background:rgba(255,255,255,0.2);}
-  .btn-print{background:var(--orange);color:white;}
-  .btn-print:hover{background:#f07848;}
+  .toolbar { background: var(--navy); padding: 0 2rem; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+  .tb-left { display: flex; align-items: center; gap: 10px; }
+  .tb-logo { width: 30px; height: 30px; background: var(--orange); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; font-size: 13px; }
+  .tb-name { color: white; font-size: 13px; font-weight: 500; }
+  .tb-right { display: flex; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; font-family: 'Outfit', sans-serif; }
+  .btn-ghost { background: rgba(255,255,255,0.1); color: white; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+  .btn-orange { background: var(--orange); color: white; }
+  .btn-orange:hover { background: #f07848; }
 
-  /* PAGE WRAPPER */
-  .page-wrap{max-width:820px;margin:2rem auto;padding:0 1rem;}
+  .page-wrap { max-width: 820px; margin: 2rem auto; padding: 0 1rem 3rem; }
 
   /* THE DOCUMENT */
-  .document{background:white;padding:56px 64px;min-height:1056px;position:relative;box-shadow:0 4px 40px rgba(0,0,0,0.15);}
+  .doc {
+    background: white;
+    padding: 40px 48px 48px;
+    box-shadow: 0 2px 30px rgba(0,0,0,0.18);
+    min-height: 1060px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
 
   /* HEADER */
-  .doc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px;}
-  .brand-block{display:flex;align-items:center;gap:14px;}
-  .brand-logo{width:52px;height:52px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;color:white;font-size:22px;font-weight:bold;flex-shrink:0;}
-  .brand-name{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--navy);line-height:1.2;}
-  .brand-role{font-size:12px;color:var(--gray);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;}
-  .doc-type-block{text-align:right;}
-  .doc-type-word{font-family:'DM Serif Display',serif;font-size:2.6rem;color:var(--navy);letter-spacing:-0.01em;line-height:1;}
-  .doc-number-line{font-size:13px;color:var(--gray);margin-top:4px;}
+  .doc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-circle { width: 56px; height: 56px; border: 2.5px solid var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-circle-inner { font-weight: 800; font-size: 18px; color: var(--navy); letter-spacing: -0.5px; }
+  .brand-name { font-size: 17px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; line-height: 1.15; text-transform: uppercase; }
+  .brand-role { font-size: 10px; font-weight: 500; color: var(--gray); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; }
+  .doc-type-word { font-size: 44px; font-weight: 800; color: var(--navy); letter-spacing: 0.05em; line-height: 1; }
 
-  /* DIVIDER */
-  .divider{height:3px;background:linear-gradient(90deg,var(--orange) 0%,var(--navy) 100%);margin-bottom:36px;border-radius:2px;}
+  .header-rule { height: 2.5px; background: var(--navy); margin-bottom: 28px; }
 
-  /* META ROW */
-  .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:40px;}
-  .meta-block{}
-  .meta-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--orange);margin-bottom:8px;}
-  .meta-name{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px;}
-  .meta-detail{font-size:13px;color:var(--gray);line-height:1.6;}
-  .meta-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-  .date-box{background:#f8f9fb;border-radius:6px;padding:10px 14px;}
-  .date-box-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray);margin-bottom:4px;}
-  .date-box-value{font-size:14px;font-weight:600;color:var(--navy);}
+  /* BILL TO */
+  .bill-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+  .bill-to-label { font-size: 12px; color: var(--gray); margin-bottom: 3px; }
+  .bill-to-name { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .bill-to-detail { font-size: 12.5px; color: var(--gray); line-height: 1.7; }
+  .doc-meta { text-align: right; padding-top: 4px; }
+  .doc-meta-number { font-size: 14px; color: var(--gray); margin-bottom: 4px; }
+  .doc-meta-number strong { color: var(--navy); font-weight: 700; }
+  .doc-meta-date { font-size: 13px; color: var(--gray); }
 
-  /* LINE ITEMS TABLE */
-  .items-section{margin-bottom:32px;}
-  .items-table{width:100%;border-collapse:collapse;}
-  .items-table thead tr{background:var(--navy);}
-  .items-table th{padding:11px 14px;text-align:left;font-size:10px;font-weight:700;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.08em;}
-  .items-table th:last-child,.items-table td:last-child{text-align:right;}
-  .items-table tbody tr{border-bottom:1px solid #f0f0f0;}
-  .items-table tbody tr:last-child{border-bottom:none;}
-  .items-table td{padding:13px 14px;font-size:13.5px;color:var(--navy);vertical-align:top;}
-  .items-table td.desc{font-weight:500;}
-  .items-table tfoot tr{background:#f8f9fb;}
-  .items-table tfoot td{padding:14px;font-size:14px;font-weight:700;color:var(--navy);}
-  .items-table .desc-sub{font-size:12px;color:var(--gray);margin-top:3px;font-weight:400;}
+  /* TABLE */
+  .items-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  .items-table thead tr { background: var(--navy); }
+  .items-table th { padding: 11px 14px; font-size: 10.5px; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 0.1em; text-align: left; }
+  .items-table th.c { text-align: center; }
+  .items-table th.r { text-align: right; }
+  .items-table tbody tr { border-bottom: 1px solid #f0f0ee; }
+  .items-table tbody tr:last-child { border-bottom: 2px solid #e0e0dd; }
+  .items-table td { padding: 14px 14px; font-size: 13px; color: var(--navy); vertical-align: top; }
+  .items-table td.no { color: var(--gray); font-size: 12px; width: 38px; }
+  .desc-main { font-weight: 600; font-size: 13.5px; margin-bottom: 5px; }
+  .desc-sub { font-size: 12px; color: var(--gray); line-height: 1.65; font-weight: 400; }
+  .items-table td.c { text-align: center; }
+  .items-table td.r { text-align: right; font-weight: 600; }
 
-  /* TOTALS */
-  .totals-area{display:flex;justify-content:flex-end;margin-bottom:40px;}
-  .totals-box{width:260px;border:1px solid var(--gray-light);border-radius:8px;overflow:hidden;}
-  .totals-row{display:flex;justify-content:space-between;padding:10px 16px;font-size:13px;border-bottom:1px solid var(--gray-light);}
-  .totals-row:last-child{border-bottom:none;background:var(--navy);color:white;font-weight:700;font-size:15px;}
+  /* SUBTOTAL */
+  .subtotal-wrap { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+  .subtotal-inner { }
+  .subtotal-line { display: flex; justify-content: space-between; gap: 48px; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--gray-light); }
+  .subtotal-line:last-child { border-bottom: none; }
+  .subtotal-line .lbl { color: var(--gray); }
+  .subtotal-line .val { font-weight: 600; }
+
+  /* PAYMENT BAR */
+  .payment-bar { display: flex; border-top: 2px solid var(--navy); border-bottom: 1px solid #e8e8e4; margin-bottom: 24px; }
+  .pay-method { padding: 14px 18px; flex: 1; border-right: 1px solid #e8e8e4; }
+  .pay-label {
+    display: inline-block; background: var(--orange); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 3px; margin-bottom: 8px;
+  }
+  .pay-value { font-size: 13px; color: var(--navy); }
+  .grand-total { padding: 14px 18px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+  .grand-label {
+    display: inline-block; background: var(--navy); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 3px; margin-bottom: 8px;
+  }
+  .grand-value { font-size: 22px; font-weight: 800; color: var(--navy); }
+
+  /* SIG ROW */
+  .sig-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
+  .thank-you { font-size: 13px; color: var(--gray); }
+  .sig-block { text-align: right; }
+  .sig-line { border-bottom: 1.5px solid var(--navy); width: 170px; margin-bottom: 7px; margin-left: auto; }
+  .sig-name { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .sig-title { font-size: 11px; color: var(--gray); margin-top: 1px; }
 
   /* NOTES */
-  .notes-block{background:#fffbf7;border-left:3px solid var(--orange);padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:32px;}
-  .notes-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--orange);margin-bottom:6px;}
-  .notes-text{font-size:13px;color:var(--navy);line-height:1.6;}
+  .notes-box { background: #f0f8fa; border-left: 3px solid var(--teal); padding: 12px 16px; margin-bottom: 18px; border-radius: 0 4px 4px 0; }
+  .notes-title { font-size: 10px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
+  .notes-text { font-size: 12.5px; color: var(--navy); line-height: 1.6; }
 
   /* TERMS */
-  .terms-section{border-top:1px solid var(--gray-light);padding-top:24px;margin-top:auto;}
-  .terms-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray);margin-bottom:10px;}
-  .terms-text{font-size:12px;color:var(--gray);line-height:1.65;}
+  .terms-box { background: var(--cream); border-left: 3px solid var(--orange); padding: 14px 18px; margin-bottom: 28px; border-radius: 0 4px 4px 0; }
+  .terms-title { font-size: 11px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 7px; }
+  .terms-text { font-size: 12px; color: var(--gray); line-height: 1.65; }
 
-  /* FOOTER */
-  .doc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:20px;border-top:1px solid var(--gray-light);}
-  .footer-contact{display:flex;gap:24px;}
-  .footer-contact-item{font-size:12px;color:var(--gray);display:flex;align-items:center;gap:6px;}
-  .footer-sig{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);font-style:italic;}
+  /* BOTTOM CONTACT */
+  .doc-bottom { margin-top: auto; padding-top: 18px; border-top: 1.5px solid var(--navy); display: flex; justify-content: space-between; align-items: center; }
+  .contact-items { display: flex; gap: 24px; }
+  .contact-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gray); }
+  .contact-icon { width: 24px; height: 24px; border: 1.5px solid var(--gray-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
 
   /* PAID STAMP */
-  .paid-stamp{position:absolute;top:80px;right:60px;border:4px solid var(--green,#16a34a);border-radius:6px;padding:8px 18px;transform:rotate(-12deg);opacity:0.18;}
-  .paid-stamp-text{font-family:'DM Serif Display',serif;font-size:2.2rem;color:#16a34a;font-weight:bold;letter-spacing:0.1em;}
+  .paid-stamp { position: absolute; top: 96px; right: 52px; border: 5px solid #16a34a; border-radius: 4px; padding: 5px 18px; transform: rotate(-8deg); opacity: 0.15; pointer-events: none; }
+  .paid-stamp span { font-size: 2.6rem; font-weight: 800; color: #16a34a; letter-spacing: 0.15em; }
 
-  /* PRINT */
   @media print {
-    body{background:white;}
-    .toolbar{display:none;}
-    .page-wrap{margin:0;padding:0;max-width:none;}
-    .document{box-shadow:none;padding:40px 56px;min-height:auto;}
-    .paid-stamp{opacity:0.25;}
+    body { background: white; }
+    .toolbar { display: none; }
+    .page-wrap { margin: 0; padding: 0; max-width: none; }
+    .doc { box-shadow: none; padding: 32px 44px 44px; }
+    .paid-stamp { opacity: 0.22; }
   }
 </style>
 </head>
 <body>
 
 <div class="toolbar">
-  <div class="toolbar-left">
+  <div class="tb-left">
     <div class="tb-logo">EN</div>
-    <span class="tb-title" id="tb-docname">Document Preview</span>
+    <span class="tb-name" id="tb-label">Document Preview</span>
   </div>
-  <div class="toolbar-right">
-    <a id="edit-link" href="#" class="btn btn-secondary">← Edit</a>
-    <button class="btn btn-print" onclick="window.print()">🖨 Print / Save as PDF</button>
+  <div class="tb-right">
+    <a id="edit-link" href="#" class="btn btn-ghost">← Edit</a>
+    <button class="btn btn-orange" onclick="window.print()">🖨 Print / Save as PDF</button>
   </div>
 </div>
 
 <div class="page-wrap">
-  <div class="document" id="document">
-    <!-- Rendered by JS -->
-  </div>
+  <div class="doc" id="doc"></div>
 </div>
 
 <script>
 const params = new URLSearchParams(location.search);
 const docId = params.get('id');
 
-const defaultSettings = {
-  name:'Eric Niccum', email:'eniccum86@gmail.com', phone:'630-675-1445',
-  address:'29W571 Brentwood Ct, Bartlett, IL 60103',
-  invoiceTerms:'Payment due within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoices. Please make checks payable to Eric Niccum.',
-  estimateTerms:'This estimate is valid for 30 days from the date above. Rates and availability subject to change after this period. Payment in full is due upon project completion. Final invoice will reflect actual hours worked.'
+const DEFAULTS = {
+  name: 'Eric Niccum',
+  email: 'eniccum86@gmail.com',
+  phone: '630-675-1445',
+  address: '29W571 Brentwood Ct, Bartlett, IL 60103',
+  invoiceTerms: 'Please send payment within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoice.',
+  estimateTerms: 'This estimate is valid for 30 days from the date above. Rates and availability subject to change after this period. Payment in full is due upon project completion. Final invoice will reflect actual hours worked.'
 };
 
-function getData() {
-  return {
-    docs: JSON.parse(localStorage.getItem('en_docs') || '[]'),
-    clients: JSON.parse(localStorage.getItem('en_clients') || '[]'),
-    settings: { ...defaultSettings, ...JSON.parse(localStorage.getItem('en_settings') || '{}') }
-  };
-}
-
-function fmt(n) { return '$' + Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-
 function fmtDate(s) {
-  if (!s) return '';
-  const [y,m,d] = s.split('-');
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  return `${months[parseInt(m)-1]} ${parseInt(d)}, ${y}`;
+  if (!s) return '—';
+  const [y, m, d] = s.split('-');
+  return `${parseInt(m)}/${parseInt(d)}/${y.slice(2)}`;
 }
 
-function escHtml(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+function fmtMoney(n) {
+  return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 }
 
 function render() {
-  const { docs, clients, settings } = getData();
+  const docs = JSON.parse(localStorage.getItem('en_docs') || '[]');
+  const clients = JSON.parse(localStorage.getItem('en_clients') || '[]');
+  const settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('en_settings') || '{}') };
+
   const doc = docs.find(d => d.id === docId);
-  if (!doc) { document.getElementById('document').innerHTML = '<p style="padding:2rem;color:red">Document not found.</p>'; return; }
+  if (!doc) { document.getElementById('doc').innerHTML = '<p style="padding:2rem;color:red">Document not found.</p>'; return; }
 
   const client = clients.find(c => c.id === doc.clientId) || {};
   const items = doc.lineItems || [];
-  const subtotal = items.reduce((s,i) => s+(i.qty||0)*(i.price||0), 0);
-  const terms = doc.termsOverride || (doc.type === 'invoice' ? settings.invoiceTerms : settings.estimateTerms);
   const isInvoice = doc.type === 'invoice';
+  const subtotal = items.reduce((s, i) => s + (i.qty || 0) * (i.price || 0), 0);
+  const terms = doc.termsOverride || (isInvoice ? settings.invoiceTerms : settings.estimateTerms);
+  const typeWord = isInvoice ? 'INVOICE' : 'ESTIMATE';
 
-  document.getElementById('tb-docname').textContent = `${doc.number} — ${client.name || ''}`;
-  document.getElementById('edit-link').href = `editor.html?id=${docId}`;
   document.title = doc.number;
+  document.getElementById('tb-label').textContent = doc.number + (client.name ? ' — ' + client.name : '');
+  document.getElementById('edit-link').href = 'editor.html?id=' + docId;
 
-  const itemsHtml = items.length ? items.map(item => `
-    <tr>
-      <td class="desc">${escHtml(item.desc)}</td>
-      <td style="text-align:center">${item.qty}</td>
-      <td style="text-align:right">${fmt(item.price)}</td>
-      <td>${fmt((item.qty||0)*(item.price||0))}</td>
-    </tr>`).join('') : `<tr><td colspan="4" style="padding:20px;text-align:center;color:#9ca3af;font-style:italic">No line items</td></tr>`;
+  // Build line item rows — support multi-line description (first line bold, rest sub)
+  const itemRows = items.length
+    ? items.map((item, i) => {
+        const lines = (item.desc || '').split('\n');
+        const descHtml = lines.length > 1
+          ? `<div class="desc-main">${esc(lines[0])}</div><div class="desc-sub">${lines.slice(1).map(esc).join('<br>')}</div>`
+          : `<div class="desc-main">${esc(item.desc)}</div>`;
+        const qty = item.qty || 0;
+        const qtyLabel = qty + ' hr' + (qty !== 1 ? 's' : '');
+        return `<tr>
+          <td class="no">${i + 1}</td>
+          <td>${descHtml}</td>
+          <td class="c">${qtyLabel}</td>
+          <td class="r">${fmtMoney(item.price)}</td>
+          <td class="r">${fmtMoney(qty * (item.price || 0))}</td>
+        </tr>`;
+      }).join('')
+    : `<tr><td colspan="5" style="padding:24px;text-align:center;color:#9ca3af;font-style:italic;font-size:13px">No line items</td></tr>`;
 
-  const notesHtml = doc.notes ? `
-    <div class="notes-block">
-      <div class="notes-label">Notes</div>
-      <div class="notes-text">${escHtml(doc.notes)}</div>
-    </div>` : '';
+  const notesHtml = doc.notes
+    ? `<div class="notes-box"><div class="notes-title">Notes</div><div class="notes-text">${esc(doc.notes)}</div></div>`
+    : '';
 
-  const paidStamp = (isInvoice && doc.status === 'paid') ? `
-    <div class="paid-stamp"><div class="paid-stamp-text">PAID</div></div>` : '';
+  const paidStamp = (isInvoice && doc.status === 'paid')
+    ? `<div class="paid-stamp"><span>PAID</span></div>` : '';
 
-  const clientDetails = [client.email, client.phone, client.address].filter(Boolean).join('<br>');
+  const clientDetails = [client.phone, client.email, client.address].filter(Boolean).join('<br>');
 
-  document.getElementById('document').innerHTML = `
+  document.getElementById('doc').innerHTML = `
     ${paidStamp}
 
     <div class="doc-header">
-      <div class="brand-block">
-        <div class="brand-logo">EN</div>
+      <div class="brand">
+        <div class="brand-circle"><div class="brand-circle-inner">EN</div></div>
         <div>
-          <div class="brand-name">${escHtml(settings.name)}</div>
+          <div class="brand-name">${esc(settings.name)}</div>
           <div class="brand-role">Contractor</div>
         </div>
       </div>
-      <div class="doc-type-block">
-        <div class="doc-type-word">${isInvoice ? 'INVOICE' : 'ESTIMATE'}</div>
-        <div class="doc-number-line">${escHtml(doc.number)}</div>
-      </div>
+      <div class="doc-type-word">${typeWord}</div>
     </div>
 
-    <div class="divider"></div>
+    <div class="header-rule"></div>
 
-    <div class="meta-row">
+    <div class="bill-row">
       <div>
-        <div class="meta-block" style="margin-bottom:20px">
-          <div class="meta-label">${isInvoice ? 'Invoice To' : 'Estimate For'}</div>
-          <div class="meta-name">${escHtml(client.name || '—')}</div>
-          <div class="meta-detail">${clientDetails || ''}</div>
-        </div>
-        <div class="meta-block">
-          <div class="meta-label">From</div>
-          <div class="meta-name">${escHtml(settings.name)}</div>
-          <div class="meta-detail">${escHtml(settings.email)}<br>${escHtml(settings.phone)}<br>${escHtml(settings.address)}</div>
-        </div>
+        <div class="bill-to-label">${isInvoice ? 'Invoice to :' : 'Estimate for :'}</div>
+        <div class="bill-to-name">${esc(client.name || '—')}</div>
+        <div class="bill-to-detail">${clientDetails}</div>
       </div>
-      <div>
-        <div class="meta-label">Details</div>
-        <div class="meta-date-grid">
-          <div class="date-box">
-            <div class="date-box-label">Date</div>
-            <div class="date-box-value">${fmtDate(doc.date)}</div>
-          </div>
-          <div class="date-box">
-            <div class="date-box-label">${isInvoice ? 'Due Date' : 'Valid Until'}</div>
-            <div class="date-box-value">${getDueDate(doc.date, isInvoice)}</div>
-          </div>
-        </div>
-        ${isInvoice ? `<div style="margin-top:12px">
-          <div class="date-box" style="background:${doc.status==='paid'?'#dcfce7':'#fef3c7'}">
-            <div class="date-box-label">Status</div>
-            <div class="date-box-value" style="color:${doc.status==='paid'?'#16a34a':'#92400e'}">${doc.status==='paid'?'Paid':'Unpaid'}</div>
-          </div>
-        </div>` : ''}
+      <div class="doc-meta">
+        <div class="doc-meta-number"><strong>Invoice no : ${esc(doc.number)}</strong></div>
+        <div class="doc-meta-date">Date: ${fmtDate(doc.date)}</div>
       </div>
     </div>
 
-    <div class="items-section">
-      <table class="items-table">
-        <thead>
-          <tr>
-            <th style="width:50%">Description</th>
-            <th style="width:15%;text-align:center">Qty / Hrs</th>
-            <th style="width:17%;text-align:right">Unit Price</th>
-            <th style="width:18%;text-align:right">Total</th>
-          </tr>
-        </thead>
-        <tbody>${itemsHtml}</tbody>
-      </table>
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width:38px">NO</th>
+          <th>DESCRIPTION</th>
+          <th class="c" style="width:90px">QTY</th>
+          <th class="r" style="width:110px">PRICE</th>
+          <th class="r" style="width:110px">TOTAL</th>
+        </tr>
+      </thead>
+      <tbody>${itemRows}</tbody>
+    </table>
+
+    <div class="subtotal-wrap">
+      <div class="subtotal-inner">
+        <div class="subtotal-line">
+          <span class="lbl">Sub Total :</span>
+          <span class="val">${fmtMoney(subtotal)}</span>
+        </div>
+      </div>
     </div>
 
-    <div class="totals-area">
-      <div class="totals-box">
-        <div class="totals-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
-        <div class="totals-row"><span>Total Due</span><span>${fmt(subtotal)}</span></div>
+    <div class="payment-bar">
+      <div class="pay-method">
+        <div class="pay-label">Payment Method :</div>
+        <div class="pay-value">Check made out to ${esc(settings.name)}</div>
+      </div>
+      <div class="grand-total">
+        <div class="grand-label">Grand Total :</div>
+        <div class="grand-value">${fmtMoney(subtotal)}</div>
+      </div>
+    </div>
+
+    <div class="sig-row">
+      <div class="thank-you">Thank you for your business!</div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-name">${esc(settings.name)}</div>
+        <div class="sig-title">Contractor</div>
       </div>
     </div>
 
     ${notesHtml}
 
-    <div class="terms-section">
-      <div class="terms-title">Terms & Conditions</div>
-      <div class="terms-text">${escHtml(terms)}</div>
+    <div class="terms-box">
+      <div class="terms-title">Term and Conditions :</div>
+      <div class="terms-text">${esc(terms)}</div>
     </div>
 
-    <div class="doc-footer">
-      <div class="footer-contact">
-        <div class="footer-contact-item">📞 ${escHtml(settings.phone)}</div>
-        <div class="footer-contact-item">✉ ${escHtml(settings.email)}</div>
-        <div class="footer-contact-item">📍 ${escHtml(settings.address)}</div>
+    <div class="doc-bottom">
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <span>${esc(settings.phone)}</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <span>${esc(settings.email)}</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <span>${esc(settings.address)}</span>
+        </div>
       </div>
-      <div class="footer-sig">${escHtml(settings.name)}</div>
     </div>
   `;
-}
-
-function getDueDate(dateStr, isInvoice) {
-  if (!dateStr) return '—';
-  const d = new Date(dateStr + 'T00:00:00');
-  d.setDate(d.getDate() + (isInvoice ? 30 : 30));
-  return fmtDate(d.toISOString().split('T')[0]);
 }
 
 render();
