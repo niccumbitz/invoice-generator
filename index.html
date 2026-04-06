@@ -7,11 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #1a2744;
-    --navy-light: #243358;
-    --orange: #e8622a;
-    --orange-light: #f07848;
-    --cream: #f8f6f1;
+    --navy: #000000;
+    --teal: #118ab2;
+    --coral: #ef476f;
+    --coral-light: #f2607f;
+    --cream: #fdf6e3;
     --gray: #6b7280;
     --gray-light: #e5e7eb;
     --green: #16a34a;
@@ -19,16 +19,16 @@
     --white: #ffffff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); min-height: 100vh; }
+  body { font-family: 'DM Sans', sans-serif; background: #fdf6e3; color: var(--navy); min-height: 100vh; }
 
   /* NAV */
   nav { background: var(--navy); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
   .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-logo { width: 36px; height: 36px; background: var(--orange); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; color: white; font-size: 16px; font-weight: bold; }
+  .nav-logo { width: 36px; height: 36px; background: var(--coral); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; color: white; font-size: 16px; font-weight: bold; }
   .nav-title { color: white; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
   .nav-actions { display: flex; gap: 8px; }
   .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; text-decoration: none; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
-  .btn-primary { background: var(--orange); color: white; }
+  .btn-primary { background: var(--coral); color: white; }
   .btn-primary:hover { background: var(--orange-light); }
   .btn-secondary { background: rgba(255,255,255,0.1); color: white; }
   .btn-secondary:hover { background: rgba(255,255,255,0.2); }
@@ -48,7 +48,7 @@
   .stat-label { font-size: 12px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; }
   .stat-value { font-family: 'DM Serif Display', serif; font-size: 1.75rem; color: var(--navy); margin-top: 4px; }
   .stat-value.green { color: var(--green); }
-  .stat-value.orange { color: var(--orange); }
+  .stat-value.orange { color: var(--coral); }
 
   /* FILTERS */
   .filters { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; align-items: center; }
