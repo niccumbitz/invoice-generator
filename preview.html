@@ -91,7 +91,7 @@
   .sig-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
   .thank-you { font-size: 13px; color: var(--gray); font-weight: 500; margin-bottom: 28px; }
   .sig-block { text-align: right; min-width: 200px; }
-  .sig-script { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--black); line-height: 1.1; margin-bottom: 3px; }
+  .sig-script { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--black); line-height: 1.1; margin-bottom: 3px; }
   .sig-name  { font-size: 13.5px; font-weight: 800; color: var(--black); }
   .sig-title { font-size: 11px; color: var(--gray); font-weight: 600; margin-top: 1px; }
 
@@ -125,15 +125,29 @@
   .paid-stamp { position: absolute; top: 80px; right: 48px; border: 5px solid var(--green); border-radius: 4px; padding: 5px 18px; transform: rotate(-8deg); opacity: 0.15; pointer-events: none; }
   .paid-stamp span { font-size: 2.6rem; font-weight: 900; color: var(--green); letter-spacing: 0.15em; }
 
+  @page {
+    margin: 0;
+    size: letter portrait;
+  }
+
   @media print {
-    body { background: white; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body { background: white; margin: 0; }
     .toolbar { display: none; }
     .page-wrap { margin: 0; padding: 0; max-width: none; }
-    .doc { box-shadow: none; padding: 32px 48px 48px; }
+    .doc {
+      box-shadow: none;
+      padding: 32px 48px 48px;
+      min-height: auto;
+      margin: 0;
+    }
     .paid-stamp { opacity: 0.22; }
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -266,7 +280,7 @@ function render() {
       </div>
       ${notesHtml}
       ${termsHtml}
-      <div class="terms-box" style="margin-top:12px"><div class="terms-text">Please review this estimate carefully. If you have any questions or would like to discuss the scope, timeline, or pricing, please don't hesitate to reach out. Once approved, work will begin as scheduled.</div></div>`;
+      <div class="terms-box" style="margin-top:12px;margin-bottom:14px;"><div class="terms-text">Please review this estimate carefully. If you have any questions or would like to discuss the scope, timeline, or pricing, please don't hesitate to reach out. Once approved, work will begin as scheduled.</div></div>`;
   }
 
   const footerItems = [
