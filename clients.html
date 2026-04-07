@@ -4,60 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clients — EN</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
 <style>
-  :root { --navy:#000000;--navy-light:#243358;--coral:#ef476f;--orange-light:#f07848;--cream:#fdf6e3;--gray:#6b7280;--gray-light:#e5e7eb;--green:#16a34a;--red:#dc2626;--white:#ffffff; }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;}
-  nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;}
-  .nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
-  .nav-logo{width:36px;height:36px;background:var(--coral);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;color:white;font-size:16px;}
-  .nav-title{color:white;font-size:16px;font-weight:500;}
-  .nav-actions{display:flex;gap:8px;}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;border:none;text-decoration:none;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
-  .btn-primary{background:var(--coral);color:white;}
-  .btn-primary:hover{background:var(--orange-light);}
-  .btn-secondary{background:rgba(255,255,255,0.1);color:white;}
-  .btn-secondary:hover{background:rgba(255,255,255,0.2);}
-  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--gray-light);}
-  .btn-ghost:hover{border-color:var(--navy);}
-  .btn-sm{padding:5px 10px;font-size:12px;}
-  main{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem;}
-  .page-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;}
-  .page-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--navy);}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
-  .client-card{background:white;border-radius:12px;border:1px solid var(--gray-light);padding:1.5rem;transition:border-color 0.15s;}
-  .client-card:hover{border-color:var(--navy);}
-  .client-name{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:8px;}
-  .client-detail{font-size:13px;color:var(--gray);margin-bottom:4px;}
-  .client-actions{display:flex;gap:8px;margin-top:1rem;}
-  .modal-overlay{position:fixed;inset:0;background:rgba(26,39,68,0.5);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem;}
-  .modal-overlay.open{display:flex;}
-  .modal{background:white;border-radius:14px;width:100%;max-width:480px;overflow:hidden;}
-  .modal-header{padding:1.5rem 1.5rem 0;display:flex;justify-content:space-between;align-items:center;}
-  .modal-title{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--navy);}
-  .modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--gray);}
-  .modal-body{padding:1.5rem;}
-  .form-group{margin-bottom:1.1rem;}
-  label{display:block;font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
-  input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid var(--gray-light);border-radius:7px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.15s;color:var(--navy);}
-  input:focus,select:focus,textarea:focus{border-color:var(--navy);}
-  .modal-footer{padding:0 1.5rem 1.5rem;display:flex;gap:8px;justify-content:flex-end;}
-  .empty-state{text-align:center;padding:4rem 2rem;color:var(--gray);}
-  .empty-icon{font-size:3rem;margin-bottom:1rem;}
-  .empty-title{font-size:18px;font-weight:500;color:var(--navy);margin-bottom:6px;}
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .client-card { background: white; border-radius: 12px; border: 1px solid var(--gray-light); padding: 1.5rem; transition: border-color 0.15s, box-shadow 0.15s; }
+  .client-card:hover { border-color: var(--teal); box-shadow: 0 2px 12px rgba(17,138,178,0.1); }
+  .client-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+  .client-detail { font-size: 12.5px; color: var(--gray); margin-bottom: 4px; display: flex; align-items: center; gap: 7px; font-weight: 500; }
+  .client-detail i { color: var(--teal); width: 14px; }
+  .client-actions { display: flex; gap: 8px; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-light); }
 </style>
 </head>
 <body>
 <nav>
   <a href="index.html" class="nav-brand">
     <div class="nav-logo">EN</div>
-    <span class="nav-title">Eric Niccum — Contractor</span>
+    <span class="nav-title" id="nav-title">EN — Contractor</span>
   </a>
   <div class="nav-actions">
-    <a href="index.html" class="btn btn-secondary">← Documents</a>
-    <a href="settings.html" class="btn btn-secondary">Settings</a>
-    <button class="btn btn-primary" onclick="openModal()">+ Add Client</button>
+    <a href="index.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Documents</a>
+    <a href="settings.html" class="btn btn-secondary"><i class="fa-solid fa-gear"></i> Settings</a>
+    <button class="btn btn-primary" onclick="openModal('client-modal')"><i class="fa-solid fa-plus"></i> Add Client</button>
   </div>
 </nav>
 
@@ -65,16 +33,18 @@
   <div class="page-header">
     <div>
       <h1 class="page-title">Clients</h1>
+      <p class="page-subtitle" id="client-count"></p>
     </div>
   </div>
   <div class="cards" id="clients-grid"></div>
 </main>
 
+<!-- Client Modal -->
 <div class="modal-overlay" id="client-modal">
   <div class="modal">
     <div class="modal-header">
-      <h2 class="modal-title" id="modal-title">Add Client</h2>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div><div class="modal-title" id="modal-title">Add Client</div></div>
+      <button class="modal-close" onclick="closeModal('client-modal')">✕</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="edit-id">
@@ -84,63 +54,64 @@
       <div class="form-group"><label>Address</label><input type="text" id="c-address" placeholder="City, State ZIP"></div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeModal('client-modal')">Cancel</button>
       <button class="btn btn-primary" onclick="saveClient()">Save Client</button>
     </div>
   </div>
 </div>
 
-<script>
-function getClients() { return JSON.parse(localStorage.getItem('en_clients') || '[]'); }
-function saveClients(c) { localStorage.setItem('en_clients', JSON.stringify(c)); }
+<div class="toast" id="toast"></div>
 
+<script src="shared.js"></script>
+<script>
 function render() {
   const clients = getClients();
   const grid = document.getElementById('clients-grid');
-  if (!clients.length) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">👥</div><div class="empty-title">No clients yet</div><p>Add your first client to start creating documents.</p></div>`;
-    return;
-  }
-  grid.innerHTML = clients.map(c => `
-    <div class="client-card">
-      <div class="client-name">${c.name}</div>
-      ${c.email ? `<div class="client-detail">✉ ${c.email}</div>` : ''}
-      ${c.phone ? `<div class="client-detail">📞 ${c.phone}</div>` : ''}
-      ${c.address ? `<div class="client-detail">📍 ${c.address}</div>` : ''}
-      <div class="client-actions">
-        <button class="btn btn-ghost btn-sm" onclick="editClient('${c.id}')">Edit</button>
-        <button class="btn btn-sm" style="background:#fee2e2;color:var(--red);border:none;cursor:pointer" onclick="deleteClient('${c.id}')">Delete</button>
-      </div>
-    </div>`).join('');
-}
+  document.getElementById('client-count').textContent = `${clients.length} client${clients.length !== 1 ? 's' : ''}`;
 
-function openModal(id) {
-  document.getElementById('edit-id').value = '';
-  document.getElementById('modal-title').textContent = 'Add Client';
-  ['name','email','phone','address'].forEach(f => document.getElementById('c-' + f).value = '');
-  document.getElementById('client-modal').classList.add('open');
+  grid.innerHTML = clients.length ? clients.map(c => `
+    <div class="client-card">
+      <div class="client-name">${escHtml(c.name)}</div>
+      ${c.email   ? `<div class="client-detail"><i class="fa-solid fa-envelope"></i>${escHtml(c.email)}</div>`   : ''}
+      ${c.phone   ? `<div class="client-detail"><i class="fa-solid fa-phone"></i>${escHtml(c.phone)}</div>`       : ''}
+      ${c.address ? `<div class="client-detail"><i class="fa-solid fa-location-dot"></i>${escHtml(c.address)}</div>` : ''}
+      <div class="client-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editClient('${c.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteClient('${c.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
+      </div>
+    </div>`).join('')
+  : `<div class="empty-state" style="grid-column:1/-1">
+      <div class="empty-icon"><i class="fa-solid fa-users"></i></div>
+      <div class="empty-title">No clients yet</div>
+      <p class="empty-text">Add your first client to start creating documents.</p>
+    </div>`;
 }
 
 function editClient(id) {
   const c = getClients().find(x => x.id === id);
   if (!c) return;
-  document.getElementById('edit-id').value = id;
+  document.getElementById('edit-id').value   = id;
   document.getElementById('modal-title').textContent = 'Edit Client';
-  document.getElementById('c-name').value = c.name || '';
-  document.getElementById('c-email').value = c.email || '';
-  document.getElementById('c-phone').value = c.phone || '';
+  document.getElementById('c-name').value    = c.name    || '';
+  document.getElementById('c-email').value   = c.email   || '';
+  document.getElementById('c-phone').value   = c.phone   || '';
   document.getElementById('c-address').value = c.address || '';
-  document.getElementById('client-modal').classList.add('open');
+  openModal('client-modal');
 }
 
-function closeModal() { document.getElementById('client-modal').classList.remove('open'); }
+function openAddClient() {
+  document.getElementById('edit-id').value = '';
+  document.getElementById('modal-title').textContent = 'Add Client';
+  ['name','email','phone','address'].forEach(f => document.getElementById('c-' + f).value = '');
+  openModal('client-modal');
+}
 
 function saveClient() {
   const name = document.getElementById('c-name').value.trim();
   if (!name) { alert('Name is required.'); return; }
   const clients = getClients();
-  const editId = document.getElementById('edit-id').value;
-  const data = { name, email: document.getElementById('c-email').value.trim(), phone: document.getElementById('c-phone').value.trim(), address: document.getElementById('c-address').value.trim() };
+  const editId  = document.getElementById('edit-id').value;
+  const data    = { name, email: document.getElementById('c-email').value.trim(), phone: document.getElementById('c-phone').value.trim(), address: document.getElementById('c-address').value.trim() };
   if (editId) {
     const idx = clients.findIndex(c => c.id === editId);
     if (idx >= 0) clients[idx] = { ...clients[idx], ...data };
@@ -148,7 +119,8 @@ function saveClient() {
     clients.push({ id: Date.now().toString(), ...data });
   }
   saveClients(clients);
-  closeModal();
+  closeModal('client-modal');
+  showToast('Client saved ✓');
   render();
 }
 
@@ -158,6 +130,10 @@ function deleteClient(id) {
   render();
 }
 
+// Override openModal for add button to reset form
+document.querySelector('[onclick="openModal(\'client-modal\')"]').onclick = openAddClient;
+
+setNavTitle();
 render();
 </script>
 </body>

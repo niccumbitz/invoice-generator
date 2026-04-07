@@ -4,99 +4,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Settings — EN</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
 <style>
-  :root{--navy:#000000;--coral:#ef476f;--orange-light:#f07848;--cream:#fdf6e3;--gray:#6b7280;--gray-light:#e5e7eb;}
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);}
-  nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;}
-  .nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
-  .nav-logo{width:36px;height:36px;background:var(--coral);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;color:white;font-size:16px;}
-  .nav-title{color:white;font-size:16px;font-weight:500;}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;border:none;text-decoration:none;font-family:'DM Sans',sans-serif;}
-  .btn-primary{background:var(--coral);color:white;}
-  .btn-primary:hover{background:var(--orange-light);}
-  .btn-secondary{background:rgba(255,255,255,0.1);color:white;}
-  .btn-secondary:hover{background:rgba(255,255,255,0.2);}
-  main{max-width:700px;margin:0 auto;padding:2.5rem 1.5rem;}
-  .page-title{font-family:'DM Serif Display',serif;font-size:2rem;margin-bottom:2rem;}
-  .section{background:white;border-radius:12px;border:1px solid var(--gray-light);padding:1.75rem;margin-bottom:1.5rem;}
-  .section-title{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--gray);margin-bottom:1.25rem;}
-  .form-group{margin-bottom:1.1rem;}
-  label{display:block;font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
-  input,textarea{width:100%;padding:9px 12px;border:1.5px solid var(--gray-light);border-radius:7px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.15s;color:var(--navy);}
-  input:focus,textarea:focus{border-color:var(--navy);}
-  textarea{resize:vertical;min-height:100px;}
-  .save-row{display:flex;justify-content:flex-end;gap:8px;margin-top:1rem;}
-  .toast{position:fixed;bottom:2rem;right:2rem;background:var(--navy);color:white;padding:12px 20px;border-radius:8px;font-size:14px;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;}
-  .toast.show{opacity:1;transform:translateY(0);}
+  main { max-width: 700px; }
+  .section { padding: 1.75rem; margin-bottom: 1.5rem; }
+  .section-title { font-size: 13px; margin-bottom: 1.25rem; }
+  textarea { min-height: 100px; }
+  .danger-section { border-color: #fecaca; }
 </style>
 </head>
 <body>
 <nav>
   <a href="index.html" class="nav-brand">
     <div class="nav-logo">EN</div>
-    <span class="nav-title">Eric Niccum — Contractor</span>
+    <span class="nav-title" id="nav-title">EN — Contractor</span>
   </a>
-  <div style="display:flex;gap:8px;">
-    <a href="index.html" class="btn btn-secondary">← Documents</a>
+  <div class="nav-actions">
+    <a href="index.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Documents</a>
   </div>
 </nav>
 
 <main>
-  <h1 class="page-title">Settings</h1>
+  <div class="page-header">
+    <div><h1 class="page-title">Settings</h1></div>
+  </div>
 
   <div class="section">
     <div class="section-title">Your Info</div>
-    <div class="form-group"><label>Full Name</label><input type="text" id="s-name" placeholder="Eric Niccum"></div>
-    <div class="form-group"><label>Email</label><input type="email" id="s-email"></div>
-    <div class="form-group"><label>Phone</label><input type="tel" id="s-phone"></div>
-    <div class="form-group"><label>Address</label><input type="text" id="s-address"></div>
-    <div class="save-row"><button class="btn btn-primary" onclick="save()">Save</button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name</label><input type="text" id="s-name" placeholder="Your Name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="s-email" placeholder="you@example.com"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Phone</label><input type="tel" id="s-phone" placeholder="555-555-5555"></div>
+      <div class="form-group"><label>Address</label><input type="text" id="s-address" placeholder="123 Main St, City, IL 60000"></div>
+    </div>
+    <div class="save-row"><button class="btn btn-primary" onclick="save()"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
   </div>
 
   <div class="section">
     <div class="section-title">Default Invoice Terms</div>
-    <div class="form-group">
-      <textarea id="s-invoiceTerms" rows="4"></textarea>
-    </div>
-    <div class="save-row"><button class="btn btn-primary" onclick="save()">Save</button></div>
+    <div class="form-group"><textarea id="s-invoiceTerms" rows="4"></textarea></div>
+    <div class="save-row"><button class="btn btn-primary" onclick="save()"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
   </div>
 
   <div class="section">
     <div class="section-title">Default Estimate Terms</div>
-    <div class="form-group">
-      <textarea id="s-estimateTerms" rows="4"></textarea>
-    </div>
-    <div class="save-row"><button class="btn btn-primary" onclick="save()">Save</button></div>
+    <p style="font-size:12px;color:var(--gray);margin-bottom:12px;font-weight:500">Leave blank to auto-generate terms from line item hours and totals.</p>
+    <div class="form-group"><textarea id="s-estimateTerms" rows="4"></textarea></div>
+    <div class="save-row"><button class="btn btn-primary" onclick="save()"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
   </div>
 
-  <div class="section">
-    <div class="section-title">Danger Zone</div>
-    <p style="font-size:14px;color:var(--gray);margin-bottom:1rem;">Export or clear all locally stored data.</p>
-    <div style="display:flex;gap:8px;">
-      <button class="btn" style="background:#f3f4f6;color:var(--navy);border:1px solid var(--gray-light)" onclick="exportData()">Export Data (JSON)</button>
-      <button class="btn" style="background:#fee2e2;color:#dc2626;border:none;cursor:pointer" onclick="clearData()">Clear All Data</button>
+  <div class="section danger-section">
+    <div class="section-title">Data Management</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:1rem;font-weight:500">All data lives in your browser's localStorage. Export regularly as a backup.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-ghost" onclick="exportData()"><i class="fa-solid fa-download"></i> Export JSON Backup</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()"><i class="fa-solid fa-upload"></i> Import JSON Backup</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(this)">
+      <button class="btn btn-danger" onclick="clearData()"><i class="fa-solid fa-trash"></i> Clear All Data</button>
     </div>
   </div>
 </main>
 
-<div class="toast" id="toast">Settings saved ✓</div>
+<div class="toast" id="toast"></div>
 
+<script src="shared.js"></script>
 <script>
-const defaults = {
-  name: 'Eric Niccum', email: 'eniccum86@gmail.com', phone: '630-675-1445',
-  address: '29W571 Brentwood Ct, Bartlett, IL 60103',
-  invoiceTerms: 'Payment due within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoices. Please make checks payable to Eric Niccum.',
-  estimateTerms: 'This estimate is valid for 30 days from the date above. Rates and availability subject to change after this period. Payment in full is due upon project completion. Final invoice will reflect actual hours worked.'
+const DEFAULTS = {
+  invoiceTerms: 'Please send payment within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoice.',
+  estimateTerms: ''
 };
 
-function getSettings() {
-  return { ...defaults, ...JSON.parse(localStorage.getItem('en_settings') || '{}') };
-}
-
 function load() {
-  const s = getSettings();
+  const s = { ...DEFAULTS, ...getSettings() };
   ['name','email','phone','address','invoiceTerms','estimateTerms'].forEach(k => {
     const el = document.getElementById('s-' + k);
     if (el) el.value = s[k] || '';
@@ -104,29 +86,77 @@ function load() {
 }
 
 function save() {
-  const s = {};
+  const s = getSettings();
   ['name','email','phone','address','invoiceTerms','estimateTerms'].forEach(k => {
     const el = document.getElementById('s-' + k);
     if (el) s[k] = el.value.trim();
   });
-  localStorage.setItem('en_settings', JSON.stringify(s));
-  const t = document.getElementById('toast');
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  saveSettings(s);
+  setNavTitle();
+  showToast('Settings saved ✓');
 }
 
 function exportData() {
-  const data = { docs: JSON.parse(localStorage.getItem('en_docs') || '[]'), clients: JSON.parse(localStorage.getItem('en_clients') || '[]'), settings: getSettings() };
+  const data = { docs: getDocs(), clients: getClients(), settings: getSettings() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'en-invoices-backup.json'; a.click();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `en-backup-${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+}
+
+function importData(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.docs && !data.clients && !data.settings) {
+        alert('Invalid backup file — does not appear to be an EN backup.'); return;
+      }
+      const merge = confirm('How would you like to import?\n\nOK = Merge with existing data\nCancel = Replace all existing data');
+      if (merge) {
+        // Merge: add new items, skip duplicates by ID
+        if (data.docs) {
+          const existing = getDocs();
+          const existingIds = new Set(existing.map(d => d.id));
+          const merged = [...existing, ...data.docs.filter(d => !existingIds.has(d.id))];
+          saveDocs(merged);
+        }
+        if (data.clients) {
+          const existing = getClients();
+          const existingIds = new Set(existing.map(c => c.id));
+          const merged = [...existing, ...data.clients.filter(c => !existingIds.has(c.id))];
+          saveClients(merged);
+        }
+        if (data.settings) saveSettings({ ...getSettings(), ...data.settings });
+      } else {
+        // Replace all
+        if (data.docs)     saveDocs(data.docs);
+        if (data.clients)  saveClients(data.clients);
+        if (data.settings) saveSettings(data.settings);
+      }
+      load();
+      setNavTitle();
+      showToast('Import successful ✓');
+    } catch(err) {
+      alert('Failed to parse file. Make sure it is a valid EN JSON backup.');
+    }
+    input.value = ''; // reset so same file can be re-imported if needed
+  };
+  reader.readAsText(file);
 }
 
 function clearData() {
   if (!confirm('This will delete ALL documents, clients, and settings. Are you sure?')) return;
   ['en_docs','en_clients','en_settings'].forEach(k => localStorage.removeItem(k));
-  alert('All data cleared.'); load();
+  showToast('All data cleared');
+  load();
+  setNavTitle();
 }
 
+setNavTitle();
 load();
 </script>
 </body>

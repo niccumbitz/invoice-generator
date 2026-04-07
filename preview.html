@@ -3,163 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Document Preview — EN</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<title>Preview — EN</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
 <style>
-  :root {
-    --teal:    #118ab2;
-    --black:   #000000;
-    --cream:   #fdf6e3;
-    --coral:   #ef476f;
-    --gray:    #555555;
-    --gray-lt: #e0e0e0;
-    --white:   #ffffff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Nunito', sans-serif; background: #c8c8c4; color: var(--black); }
+  body { background: #c8c8c4; }
 
   /* TOOLBAR */
-  .toolbar { background: var(--black); padding: 0 2rem; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+  .toolbar { background: var(--teal); padding: 0 2rem; height: 52px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
   .tb-left { display: flex; align-items: center; gap: 10px; }
-  .tb-logo { width: 30px; height: 30px; background: var(--coral); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: white; font-size: 13px; font-family: 'Nunito', sans-serif; }
+  .tb-logo { width: 30px; height: 30px; background: var(--coral); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: white; font-size: 12px; }
   .tb-name { color: white; font-size: 13px; font-weight: 600; }
-  .tb-right { display: flex; gap: 8px; }
-  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; border: none; text-decoration: none; font-family: 'Nunito', sans-serif; }
-  .btn-ghost { background: rgba(255,255,255,0.12); color: white; }
-  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
-  .btn-coral { background: var(--coral); color: white; }
-  .btn-coral:hover { background: #f2607f; }
 
   .page-wrap { max-width: 820px; margin: 2rem auto; padding: 0 1rem 3rem; }
 
-  /* DOCUMENT */
+  /* ═══ THE DOCUMENT ═══ */
   .doc {
-    background: var(--white);
+    background: white;
     padding: 44px 52px 52px;
-    box-shadow: 0 4px 32px rgba(0,0,0,0.22);
+    box-shadow: 0 4px 32px rgba(0,0,0,0.2);
     min-height: 1060px;
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
     position: relative;
     font-family: 'Nunito', sans-serif;
   }
 
   /* HEADER */
-  .doc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-
+  .doc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-circle {
-    width: 58px; height: 58px;
-    border: 3px solid var(--teal);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    background: var(--white);
-  }
-  .brand-circle-inner { font-weight: 900; font-size: 17px; color: var(--teal); letter-spacing: -0.5px; }
-  .brand-name { font-size: 17px; font-weight: 800; color: var(--black); letter-spacing: 0.03em; line-height: 1.15; text-transform: uppercase; }
-  .brand-role { font-size: 10px; font-weight: 600; color: var(--gray); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 2px; }
+  .brand-circle { width: 58px; height: 58px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-circle-inner { font-weight: 700; font-size: 30px; color: white; letter-spacing: -0.5px; }
+  .brand-name { font-size: 17px; font-weight: 900; color: var(--teal); letter-spacing: 0.04em; line-height: 1.15; text-transform: uppercase; }
+  .brand-role { font-size: 9.5px; font-weight: 600; color: var(--gray); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 2px; }
+  .doc-type-word { font-size: 46px; font-weight: 700; color: var(--teal); letter-spacing: 0.04em; line-height: 1; }
 
-  .doc-type-word { font-size: 46px; font-weight: 900; color: var(--black); letter-spacing: 0.05em; line-height: 1; }
-
-  /* RULE */
-  .header-rule { height: 3px; background: var(--black); margin-bottom: 28px; }
+  /* HEADER RULE */
+  .header-rule { display: flex; align-items: center; margin: 8px 0 28px; }
+  .rule-dash { height: 3px; width: 60px; background: var(--teal); }
+  .rule-mid  { flex: 1; height: 1px; background: var(--gray-light); }
 
   /* BILL TO */
-  .bill-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
-  .bill-to-label { font-size: 12px; font-weight: 600; color: var(--gray); margin-bottom: 4px; }
-  .bill-to-name { font-size: 22px; font-weight: 800; color: var(--black); margin-bottom: 6px; }
+  .bill-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+  .bill-to-label { font-size: 12px; font-weight: 500; color: var(--gray); margin-bottom: 3px; }
+  .bill-to-name  { font-size: 20px; font-weight: 800; color: var(--black); margin-bottom: 6px; }
   .bill-to-detail { font-size: 12.5px; color: var(--gray); line-height: 1.75; font-weight: 500; }
-  .doc-meta { text-align: right; padding-top: 4px; }
-  .doc-meta-number { font-size: 14px; font-weight: 800; color: var(--black); margin-bottom: 4px; }
+  .doc-meta { text-align: right; }
+  .doc-meta-number { font-size: 14px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
   .doc-meta-date { font-size: 13px; color: var(--gray); font-weight: 500; }
 
   /* TABLE */
-  .items-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-  .items-table thead tr { background: var(--black); }
-  .items-table th {
-    padding: 11px 14px;
-    font-size: 10.5px; font-weight: 800; color: white;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    text-align: left; font-family: 'Nunito', sans-serif;
-  }
+  .items-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+  .items-table thead tr { background: var(--teal); }
+  .items-table th { padding: 11px 14px; font-size: 10.5px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.1em; text-align: left; }
   .items-table th.c { text-align: center; }
   .items-table th.r { text-align: right; }
-
-  .items-table tbody tr { border-bottom: 1px solid #f0f0ee; }
-  .items-table tbody tr:last-child { border-bottom: 2px solid var(--gray-lt); }
-  .items-table td { padding: 14px 14px; font-size: 13px; color: var(--black); vertical-align: top; font-family: 'Nunito', sans-serif; }
+  .items-table tbody tr { border-bottom: 1px solid var(--cream); }
+  .items-table td { padding: 14px 14px; font-size: 13px; color: var(--black); vertical-align: top; font-weight: 500; }
   .items-table td.no { color: var(--gray); font-size: 12px; width: 38px; font-weight: 600; }
-  .desc-main { font-weight: 700; font-size: 13.5px; margin-bottom: 5px; }
-  .desc-sub { font-size: 12px; color: var(--gray); line-height: 1.65; font-weight: 500; }
+  .desc-title { font-weight: 800; font-size: 13.5px; margin-bottom: 4px; }
+  .desc-body  { font-size: 12px; color: var(--gray); line-height: 1.65; font-weight: 500; }
   .items-table td.c { text-align: center; font-weight: 600; }
   .items-table td.r { text-align: right; font-weight: 700; }
 
   /* SUBTOTAL */
-  .subtotal-wrap { display: flex; justify-content: flex-end; margin-bottom: 22px; }
-  .subtotal-line { display: flex; justify-content: space-between; gap: 48px; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--gray-lt); font-weight: 600; }
+  .subtotal-wrap { display: flex; justify-content: flex-end; margin-bottom: 28px; }
+  .subtotal-line { display: flex; justify-content: space-between; gap: 48px; padding: 5px 0; font-size: 13px; border-bottom: 1px solid var(--gray-light); font-weight: 600; }
   .subtotal-line:last-child { border-bottom: none; }
-  .subtotal-line .lbl { color: var(--gray); font-weight: 600; }
-  .subtotal-line .val { font-weight: 700; }
+  .subtotal-line .lbl { color: var(--gray); }
 
-  /* PAYMENT BAR */
-  .payment-bar { display: flex; border-top: 3px solid var(--black); border-bottom: 1px solid var(--gray-lt); margin-bottom: 24px; }
-  .pay-method { padding: 14px 18px; flex: 1; border-right: 1px solid var(--gray-lt); }
-  .pay-label {
-    display: inline-block;
-    background: var(--coral);
-    color: white;
-    font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 3px 10px; border-radius: 3px; margin-bottom: 8px;
-    font-family: 'Nunito', sans-serif;
-  }
-  .pay-value { font-size: 13px; color: var(--black); font-weight: 600; }
+  /* PAYMENT BAR — invoice */
+  .payment-bar { display: flex; border-bottom: 2px solid var(--cream); margin-bottom: 24px; }
+  .pay-method  { padding: 14px 18px 14px 0; flex: 1; }
+  .bar-pill-coral { display: inline-block; background: var(--coral); color: white; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-bottom: 8px; }
+  .bar-pill-black { display: inline-block; background: var(--black); color: white; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-bottom: 8px; }
+  .bar-pill-teal { display: inline-block; background: var(--teal); color: white; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-bottom: 8px; }
+  .pay-value   { font-size: 13px; color: var(--black); font-weight: 600; }
+  .grand-total-block { padding: 14px 0 14px 18px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; min-width: 180px; }
+  .grand-value { font-size: 26px; font-weight: 900; color: var(--black); }
 
-  .grand-total { padding: 14px 18px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
-  .grand-label {
-    display: inline-block;
-    background: var(--black);
-    color: white;
-    font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 3px 10px; border-radius: 3px; margin-bottom: 8px;
-    font-family: 'Nunito', sans-serif;
-  }
-  .grand-value { font-size: 22px; font-weight: 900; color: var(--black); }
+  /* ESTIMATE TOTAL */
+  .est-total-wrap { display: flex; justify-content: flex-end; margin-bottom: 28px; }
+  .est-total-box  { border: 1px solid var(--gray-light); border-radius: 4px; overflow: hidden; min-width: 220px; }
+  .est-total-row  { display: flex; justify-content: space-between; padding: 8px 14px; font-size: 13px; border-bottom: 1px solid var(--gray-light); font-weight: 600; }
+  .est-total-row:last-child { border-bottom: none; background: var(--teal); color: white; font-weight: 800; }
 
-  /* SIG ROW */
+  /* SIGNATURE */
   .sig-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
-  .thank-you { font-size: 13px; color: var(--gray); font-weight: 500; }
-  .sig-block { text-align: right; }
-  .sig-script { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--black); line-height: 1.1; margin-bottom: 4px; }
-  .sig-name { font-size: 13.5px; font-weight: 800; color: var(--black); }
+  .thank-you { font-size: 13px; color: var(--gray); font-weight: 500; margin-bottom: 28px; }
+  .sig-block { text-align: right; min-width: 200px; }
+  .sig-script { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--black); line-height: 1.1; margin-bottom: 3px; }
+  .sig-name  { font-size: 13.5px; font-weight: 800; color: var(--black); }
   .sig-title { font-size: 11px; color: var(--gray); font-weight: 600; margin-top: 1px; }
+
+  /* ESTIMATE TERMS */
+  .est-terms { margin-bottom: 24px; }
+  .est-terms-title { font-size: 16px; font-weight: 900; color: var(--black); margin-bottom: 16px; }
+  .est-terms-section { margin-bottom: 14px; }
+  .est-terms-section-title { font-size: 14px; font-weight: 800; color: var(--teal); margin-bottom: 5px; }
+  .est-terms-section-body  { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 500; }
 
   /* NOTES */
   .notes-box { background: #edf7fb; border-left: 3px solid var(--teal); padding: 12px 16px; margin-bottom: 18px; border-radius: 0 4px 4px 0; }
   .notes-title { font-size: 10px; font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
-  .notes-text { font-size: 12.5px; color: var(--black); line-height: 1.6; font-weight: 500; }
+  .notes-text  { font-size: 12.5px; color: var(--black); line-height: 1.6; font-weight: 500; }
 
   /* TERMS */
-  .terms-box { background: var(--cream); border-left: 3px solid var(--coral); padding: 14px 18px; margin-bottom: 28px; border-radius: 0 4px 4px 0; }
+  .terms-box { background: var(--cream); border-left: 3px solid var(--coral); padding: 14px 18px; margin-bottom: 0px; border-radius: 0 4px 4px 0; }
   .terms-title { font-size: 11px; font-weight: 800; color: var(--black); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 7px; }
-  .terms-text { font-size: 12px; color: var(--gray); line-height: 1.7; font-weight: 500; }
+  .terms-text  { font-size: 12px; color: var(--gray); line-height: 1.7; font-weight: 500; }
 
-  /* BOTTOM CONTACT */
-  .doc-bottom { margin-top: auto; padding-top: 18px; border-top: 2px solid var(--black); display: flex; justify-content: space-between; align-items: center; }
-  .contact-items { display: flex; gap: 28px; }
-  .contact-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gray); font-weight: 600; }
-  .contact-icon {
-    width: 24px; height: 24px;
-    border: 1.5px solid var(--gray-lt);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; flex-shrink: 0;
-    color: var(--teal);
-  }
+  /* FOOTER */
+  .doc-bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--gray-light); display: flex; justify-content: space-between; align-items: center; position: relative; }
+  .doc-bottom::before, .doc-bottom::after { content: ''; position: absolute; top: -2px; height: 3px; width: 50px; background: var(--teal); }
+  .doc-bottom::before { left: 0; }
+  .doc-bottom::after  { right: 0; }
+  .contact-items { display: flex; justify-content: space-between; width: 100%; flex-wrap: wrap; }
+  .contact-item  { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gray); font-weight: 600; }
+  .contact-icon  { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; color: var(--coral); }
 
   /* PAID STAMP */
-  .paid-stamp { position: absolute; top: 96px; right: 52px; border: 5px solid #16a34a; border-radius: 4px; padding: 5px 18px; transform: rotate(-8deg); opacity: 0.15; pointer-events: none; }
-  .paid-stamp span { font-size: 2.6rem; font-weight: 900; color: #16a34a; letter-spacing: 0.15em; font-family: 'Nunito', sans-serif; }
+  .paid-stamp { position: absolute; top: 80px; right: 48px; border: 5px solid var(--green); border-radius: 4px; padding: 5px 18px; transform: rotate(-8deg); opacity: 0.15; pointer-events: none; }
+  .paid-stamp span { font-size: 2.6rem; font-weight: 900; color: var(--green); letter-spacing: 0.15em; }
 
   @media print {
     body { background: white; }
@@ -169,6 +133,7 @@
     .paid-stamp { opacity: 0.22; }
   }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -177,9 +142,9 @@
     <div class="tb-logo">EN</div>
     <span class="tb-name" id="tb-label">Document Preview</span>
   </div>
-  <div class="tb-right">
-    <a id="edit-link" href="#" class="btn btn-ghost">← Edit</a>
-    <button class="btn btn-coral" onclick="window.print()">🖨 Print / Save as PDF</button>
+  <div style="display:flex;gap:8px;">
+    <a id="edit-link" href="#" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Edit</a>
+    <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
   </div>
 </div>
 
@@ -187,181 +152,173 @@
   <div class="doc" id="doc"></div>
 </div>
 
+<!-- Onboarding (in case accessed directly) -->
+<div class="modal-overlay" id="onboard-modal" style="z-index:200">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Welcome — set up your info</div>
+        <div class="modal-subtitle">Stored locally on your device only.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="ob-name" placeholder="Your Name"></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="ob-email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="ob-phone" placeholder="630-675-1445"></div>
+      <div class="form-group"><label>Address</label><input type="text" id="ob-address" placeholder="123 Main St, City, IL 60000"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveOnboarding(render)">Save & Continue →</button>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
 <script>
-const params = new URLSearchParams(location.search);
-const docId = params.get('id');
+const docId = new URLSearchParams(location.search).get('id');
 
-const DEFAULTS = {
-  name: 'Eric Niccum',
-  email: 'eniccum86@gmail.com',
-  phone: '630-675-1445',
-  address: '29W571 Brentwood Ct, Bartlett, IL 60103',
-  invoiceTerms: 'Please send payment within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoice.',
-  estimateTerms: 'This estimate is valid for 30 days from the date above. Rates and availability subject to change after this period. Payment in full is due upon project completion. Final invoice will reflect actual hours worked.'
-};
+const INV_TERMS_DEFAULT = 'Please send payment within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoice.';
 
-function fmtDate(s) {
-  if (!s) return '—';
-  const [y, m, d] = s.split('-');
-  return `${parseInt(m)}/${parseInt(d)}/${y.slice(2)}`;
+function e(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
 }
 
-function fmtMoney(n) {
-  return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function esc(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+function buildEstimateTerms(doc, total) {
+  const hrs = (doc.lineItems || []).reduce((s, i) => s + (i.qty || 0), 0);
+  return [
+    { title: 'Timeline & Scope',  body: `This project is estimated at ${hrs} hour${hrs !== 1 ? 's' : ''} to complete. If the project requires significantly more time than estimated, work will pause for discussion about additional time allocation or scope adjustment.` },
+    { title: 'Payment Terms',     body: `Payment in full (${fmtMoney(total)}) is due upon project completion. Final invoice will reflect actual hours worked and will be sent upon completion. Payment is due within 30 days of invoice date.` },
+    { title: 'Estimate Validity', body: `This estimate is valid for 30 days from the date above. Rates and availability subject to change after this period.` }
+  ];
 }
 
 function render() {
-  const docs = JSON.parse(localStorage.getItem('en_docs') || '[]');
-  const clients = JSON.parse(localStorage.getItem('en_clients') || '[]');
-  const settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('en_settings') || '{}') };
-
+  const docs = getDocs(), clients = getClients(), settings = getSettings();
   const doc = docs.find(d => d.id === docId);
-  if (!doc) {
-    document.getElementById('doc').innerHTML = '<p style="padding:2rem;color:red">Document not found.</p>';
-    return;
-  }
+  if (!doc) { document.getElementById('doc').innerHTML = '<p style="padding:2rem;color:red">Document not found.</p>'; return; }
 
-  const client = clients.find(c => c.id === doc.clientId) || {};
-  const items = doc.lineItems || [];
+  const client    = clients.find(c => c.id === doc.clientId) || {};
+  const items     = doc.lineItems || [];
   const isInvoice = doc.type === 'invoice';
-  const subtotal = items.reduce((s, i) => s + (i.qty || 0) * (i.price || 0), 0);
-  const terms = doc.termsOverride || (isInvoice ? settings.invoiceTerms : settings.estimateTerms);
-  const typeWord = isInvoice ? 'INVOICE' : 'ESTIMATE';
+  const total     = docTotal(doc);
+  const terms     = doc.termsOverride || (isInvoice ? (settings.invoiceTerms || INV_TERMS_DEFAULT) : '');
 
   document.title = doc.number;
   document.getElementById('tb-label').textContent = doc.number + (client.name ? ' — ' + client.name : '');
-  document.getElementById('edit-link').href = 'editor.html?id=' + docId;
+  document.getElementById('edit-link').href = `editor.html?id=${docId}`;
 
-  const itemRows = items.length
-    ? items.map((item, i) => {
-        const lines = (item.desc || '').split('\n');
-        const descHtml = lines.length > 1
-          ? `<div class="desc-main">${esc(lines[0])}</div><div class="desc-sub">${lines.slice(1).map(esc).join('<br>')}</div>`
-          : `<div class="desc-main">${esc(item.desc)}</div>`;
-        const qty = item.qty || 0;
-        const qtyLabel = qty + ' hr' + (qty !== 1 ? 's' : '');
-        return `<tr>
-          <td class="no">${i + 1}</td>
-          <td>${descHtml}</td>
-          <td class="c">${qtyLabel}</td>
-          <td class="r">${fmtMoney(item.price)}</td>
-          <td class="r">${fmtMoney(qty * (item.price || 0))}</td>
-        </tr>`;
-      }).join('')
-    : `<tr><td colspan="5" style="padding:24px;text-align:center;color:#9ca3af;font-style:italic;font-size:13px">No line items</td></tr>`;
+  const itemRows = items.length ? items.map((item, i) => {
+    const titleHtml = item.title ? `<div class="desc-title">${e(item.title)}</div>` : '';
+    const descHtml  = item.desc  ? `<div class="desc-body">${e(item.desc)}</div>`   : '';
+    const cellHtml  = titleHtml + descHtml || `<div class="desc-title">${e('')}</div>`;
+    const qty = item.qty || 0;
+    return `<tr>
+      <td class="no">${i + 1}</td>
+      <td>${cellHtml}</td>
+      <td class="c">${qty} hr${qty !== 1 ? 's' : ''}</td>
+      <td class="r">${fmtMoney(item.price)}</td>
+      <td class="r">${fmtMoney(qty * (item.price || 0))}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="5" style="padding:24px;text-align:center;color:#9ca3af;font-style:italic;font-size:13px">No line items</td></tr>`;
 
-  const notesHtml = doc.notes
-    ? `<div class="notes-box"><div class="notes-title">Notes</div><div class="notes-text">${esc(doc.notes)}</div></div>`
-    : '';
-
-  const paidStamp = (isInvoice && doc.status === 'paid')
-    ? `<div class="paid-stamp"><span>PAID</span></div>` : '';
-
+  const notesHtml = doc.notes ? `<div class="notes-box"><div class="notes-title">Notes</div><div class="notes-text">${e(doc.notes)}</div></div>` : '';
+  const paidStamp = (isInvoice && doc.status === 'paid') ? `<div class="paid-stamp"><span>PAID</span></div>` : '';
   const clientDetails = [client.phone, client.email, client.address].filter(Boolean).join('<br>');
 
-  // Script signature — first name only for the cursive
-  const firstName = (settings.name || '').split(' ')[0];
+  let bottomSection;
+  if (isInvoice) {
+    bottomSection = `
+      <div class="payment-bar">
+        <div class="pay-method">
+          <div class="bar-pill-teal">Payment Method:</div>
+          <div class="pay-value">Check made out to ${e(settings.name)}</div>
+        </div>
+        <div class="grand-total-block">
+          <div class="bar-pill-teal">Grand Total:</div>
+          <div class="grand-value">${fmtMoney(total)}</div>
+        </div>
+      </div>
+      <div class="sig-row">
+        <div>
+          <div class="thank-you">Thank you for your business!</div>
+          <div class="terms-box"><div class="terms-title">Term and Conditions:</div><div class="terms-text">${e(terms)}</div></div>
+          </div>
+        <div class="sig-block">
+          <div class="sig-script">${e(settings.name)}</div>
+          <div class="sig-name">${e(settings.name)}</div>
+          <div class="sig-title">Contractor</div>
+        </div>
+      </div>
+      ${notesHtml}`;
+  } else {
+    const dynTerms = buildEstimateTerms(doc, total);
+    const termsHtml = doc.termsOverride
+      ? `<div class="terms-box"><div class="terms-title">Terms &amp; Conditions :</div><div class="terms-text">${e(doc.termsOverride)}</div></div>`
+      : `<div class="est-terms">
+          <div class="est-terms-title">Terms and Conditions:</div>
+          ${dynTerms.map(s => `<div class="est-terms-section"><div class="est-terms-section-title">${e(s.title)}</div><div class="est-terms-section-body">${e(s.body)}</div></div>`).join('')}
+        </div>`;
+    bottomSection = `
+      <div class="est-total-wrap">
+        <div class="est-total-box">
+          <div class="est-total-row"><span>Estimated Total</span><span>${fmtMoney(total)}</span></div>
+        </div>
+      </div>
+      ${notesHtml}
+      ${termsHtml}
+      <div class="terms-box" style="margin-top:12px"><div class="terms-text">Please review this estimate carefully. If you have any questions or would like to discuss the scope, timeline, or pricing, please don't hesitate to reach out. Once approved, work will begin as scheduled.</div></div>`;
+  }
+
+  const footerItems = [
+    settings.phone   ? `<div class="contact-item"><div class="contact-icon"><i class="fa-solid fa-phone-volume"></i></div><span>${e(settings.phone)}</span></div>`        : '',
+    settings.email   ? `<div class="contact-item"><div class="contact-icon"><i class="fa-solid fa-envelope"></i></div><span>${e(settings.email)}</span></div>`      : '',
+    settings.address ? `<div class="contact-item"><div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div><span>${e(settings.address)}</span></div>` : '',
+  ].join('');
 
   document.getElementById('doc').innerHTML = `
     ${paidStamp}
-
     <div class="doc-header">
       <div class="brand">
         <div class="brand-circle"><div class="brand-circle-inner">EN</div></div>
         <div>
-          <div class="brand-name">${esc(settings.name)}</div>
+          <div class="brand-name">${e(settings.name || 'Your Name')}</div>
           <div class="brand-role">Contractor</div>
         </div>
       </div>
-      <div class="doc-type-word">${typeWord}</div>
+      <div class="doc-type-word">${isInvoice ? 'INVOICE' : 'ESTIMATE'}</div>
     </div>
-
-    <div class="header-rule"></div>
-
+    <div class="header-rule"><div class="rule-dash"></div><div class="rule-mid"></div><div class="rule-dash"></div></div>
     <div class="bill-row">
       <div>
-        <div class="bill-to-label">${isInvoice ? 'Invoice to :' : 'Estimate for :'}</div>
-        <div class="bill-to-name">${esc(client.name || '—')}</div>
+        <div class="bill-to-label">${isInvoice ? 'Invoice to:' : 'Estimate for:'}</div>
+        <div class="bill-to-name">${e(client.name || '—')}</div>
         <div class="bill-to-detail">${clientDetails}</div>
       </div>
       <div class="doc-meta">
-        <div class="doc-meta-number">Invoice no : ${esc(doc.number)}</div>
+        <div class="doc-meta-number">${isInvoice ? 'Invoice' : 'Estimate'} no : ${e(doc.number)}</div>
         <div class="doc-meta-date">Date: ${fmtDate(doc.date)}</div>
       </div>
     </div>
-
     <table class="items-table">
-      <thead>
-        <tr>
-          <th style="width:38px">NO</th>
-          <th>DESCRIPTION</th>
-          <th class="c" style="width:90px">QTY</th>
-          <th class="r" style="width:110px">PRICE</th>
-          <th class="r" style="width:110px">TOTAL</th>
-        </tr>
-      </thead>
+      <thead><tr>
+        <th style="width:38px">NO</th>
+        <th>DESCRIPTION</th>
+        <th class="c" style="width:90px">QTY</th>
+        <th class="r" style="width:110px">PRICE</th>
+        <th class="r" style="width:110px">TOTAL</th>
+      </tr></thead>
       <tbody>${itemRows}</tbody>
     </table>
-
     <div class="subtotal-wrap">
-      <div>
-        <div class="subtotal-line">
-          <span class="lbl">Sub Total :</span>
-          <span class="val">${fmtMoney(subtotal)}</span>
-        </div>
-      </div>
+      <div><div class="subtotal-line"><span class="lbl">Sub Total:</span><span>${fmtMoney(total)}</span></div></div>
     </div>
-
-    <div class="payment-bar">
-      <div class="pay-method">
-        <div class="pay-label">Payment Method :</div>
-        <div class="pay-value">Check made out to ${esc(settings.name)}</div>
-      </div>
-      <div class="grand-total">
-        <div class="grand-label">Grand Total :</div>
-        <div class="grand-value">${fmtMoney(subtotal)}</div>
-      </div>
-    </div>
-
-    <div class="sig-row">
-      <div class="thank-you">Thank you for your business!</div>
-      <div class="sig-block">
-        <div class="sig-script">${esc(settings.name)}</div>
-        <div class="sig-name">${esc(settings.name)}</div>
-        <div class="sig-title">Contractor</div>
-      </div>
-    </div>
-
-    ${notesHtml}
-
-    <div class="terms-box">
-      <div class="terms-title">Term and Conditions :</div>
-      <div class="terms-text">${esc(terms)}</div>
-    </div>
-
+    ${bottomSection}
     <div class="doc-bottom">
-      <div class="contact-items">
-        <div class="contact-item">
-          <div class="contact-icon">☎</div>
-          <span>${esc(settings.phone)}</span>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">✉</div>
-          <span>${esc(settings.email)}</span>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">⊙</div>
-          <span>${esc(settings.address)}</span>
-        </div>
-      </div>
-    </div>
-  `;
+      <div class="contact-items">${footerItems}</div>
+    </div>`;
 }
 
+checkOnboarding(render);
 render();
 </script>
 </body>

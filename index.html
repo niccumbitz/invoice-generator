@@ -4,113 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EN — Invoice Manager</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
 <style>
-  :root {
-    --navy: #000000;
-    --teal: #118ab2;
-    --coral: #ef476f;
-    --coral-light: #f2607f;
-    --cream: #fdf6e3;
-    --gray: #6b7280;
-    --gray-light: #e5e7eb;
-    --green: #16a34a;
-    --red: #dc2626;
-    --white: #ffffff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'DM Sans', sans-serif; background: #fdf6e3; color: var(--navy); min-height: 100vh; }
-
-  /* NAV */
-  nav { background: var(--navy); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-logo { width: 36px; height: 36px; background: var(--coral); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; color: white; font-size: 16px; font-weight: bold; }
-  .nav-title { color: white; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
-  .nav-actions { display: flex; gap: 8px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; text-decoration: none; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
-  .btn-primary { background: var(--coral); color: white; }
-  .btn-primary:hover { background: var(--orange-light); }
-  .btn-secondary { background: rgba(255,255,255,0.1); color: white; }
-  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
-  .btn-ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--gray-light); }
-  .btn-ghost:hover { border-color: var(--navy); }
-  .btn-sm { padding: 5px 10px; font-size: 12px; }
-
-  /* MAIN */
-  main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-  .page-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2rem; }
-  .page-title { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--navy); }
-  .page-subtitle { font-size: 14px; color: var(--gray); margin-top: 4px; }
-
-  /* STATS */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
   .stat-card { background: white; border-radius: 10px; padding: 1.25rem 1.5rem; border: 1px solid var(--gray-light); }
-  .stat-label { font-size: 12px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; }
-  .stat-value { font-family: 'DM Serif Display', serif; font-size: 1.75rem; color: var(--navy); margin-top: 4px; }
+  .stat-label { font-size: 11px; font-weight: 800; color: var(--gray); text-transform: uppercase; letter-spacing: 0.07em; }
+  .stat-value { font-size: 1.8rem; font-weight: 900; color: var(--black); margin-top: 4px; line-height: 1; }
+  .stat-value.teal  { color: var(--teal); }
   .stat-value.green { color: var(--green); }
-  .stat-value.orange { color: var(--coral); }
+  .stat-value.coral { color: var(--coral); }
 
-  /* FILTERS */
   .filters { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; align-items: center; }
-  .filter-btn { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1.5px solid var(--gray-light); background: white; color: var(--gray); transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
-  .filter-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
-  .search-input { margin-left: auto; padding: 6px 14px; border-radius: 6px; border: 1.5px solid var(--gray-light); font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; width: 200px; }
-  .search-input:focus { border-color: var(--navy); }
-
-  /* TABLE */
-  .table-wrap { background: white; border-radius: 12px; border: 1px solid var(--gray-light); overflow: hidden; }
-  table { width: 100%; border-collapse: collapse; }
-  thead { background: var(--navy); }
-  th { padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.07em; }
-  td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid var(--gray-light); }
-  tr:last-child td { border-bottom: none; }
-  tr:hover td { background: #fafafa; }
-  .doc-number { font-weight: 600; color: var(--navy); }
-  .doc-type { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-  .doc-type.invoice { background: #dbeafe; color: #1d4ed8; }
-  .doc-type.estimate { background: #fef3c7; color: #92400e; }
-  .status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-  .status-badge.paid { background: #dcfce7; color: var(--green); }
-  .status-badge.unpaid { background: #fee2e2; color: var(--red); }
-  .status-badge.draft { background: #f3f4f6; color: var(--gray); }
-  .amount { font-weight: 600; }
-  .actions { display: flex; gap: 6px; }
-  .empty-state { text-align: center; padding: 4rem 2rem; color: var(--gray); }
-  .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
-  .empty-title { font-size: 18px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
-
-  /* MODAL */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(26,39,68,0.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem; }
-  .modal-overlay.open { display: flex; }
-  .modal { background: white; border-radius: 14px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
-  .modal-header { padding: 1.5rem 1.5rem 0; display: flex; justify-content: space-between; align-items: center; }
-  .modal-title { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--navy); }
-  .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--gray); padding: 4px; }
-  .modal-body { padding: 1.5rem; }
-  .form-group { margin-bottom: 1.1rem; }
-  label { display: block; font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-  input, select, textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-light); border-radius: 7px; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; transition: border 0.15s; color: var(--navy); background: white; }
-  input:focus, select:focus, textarea:focus { border-color: var(--navy); }
-  textarea { resize: vertical; min-height: 80px; }
-  .modal-footer { padding: 0 1.5rem 1.5rem; display: flex; gap: 8px; justify-content: flex-end; }
-
-  /* SETTINGS NAV LINK */
-  .settings-link { color: rgba(255,255,255,0.6); font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 6px; }
-  .settings-link:hover { color: white; }
+  .filter-btn { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1.5px solid var(--gray-light); background: white; color: var(--gray); transition: all 0.15s; font-family: 'Nunito', sans-serif; }
+  .filter-btn.active { background: var(--teal); color: white; border-color: var(--teal); }
+  .search-input { margin-left: auto; padding: 6px 14px; border-radius: 6px; border: 1.5px solid var(--gray-light); font-size: 13px; font-family: 'Nunito', sans-serif; outline: none; width: 220px; font-weight: 500; }
+  .search-input:focus { border-color: var(--teal); }
+  .doc-number { font-weight: 800; font-size: 13px; }
+  .amount { font-weight: 700; }
 </style>
 </head>
 <body>
-
 <nav>
   <a href="index.html" class="nav-brand">
     <div class="nav-logo">EN</div>
-    <span class="nav-title">Eric Niccum — Contractor</span>
+    <span class="nav-title" id="nav-title">EN — Contractor</span>
   </a>
   <div class="nav-actions">
-    <a href="clients.html" class="btn btn-secondary">Clients</a>
-    <a href="settings.html" class="btn btn-secondary">Settings</a>
-    <button class="btn btn-primary" onclick="openNewDoc('estimate')">+ Estimate</button>
-    <button class="btn btn-primary" onclick="openNewDoc('invoice')">+ Invoice</button>
+    <a href="clients.html" class="btn btn-secondary"><i class="fa-solid fa-users"></i> Clients</a>
+    <a href="settings.html" class="btn btn-secondary"><i class="fa-solid fa-gear"></i> Settings</a>
+    <button class="btn btn-primary" onclick="openNewDoc('estimate')"><i class="fa-solid fa-plus"></i> Estimate</button>
+    <button class="btn btn-primary" onclick="openNewDoc('invoice')"><i class="fa-solid fa-plus"></i> Invoice</button>
   </div>
 </nav>
 
@@ -123,46 +47,24 @@
   </div>
 
   <div class="stats">
-    <div class="stat-card">
-      <div class="stat-label">Total Documents</div>
-      <div class="stat-value" id="stat-total">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Outstanding</div>
-      <div class="stat-value orange" id="stat-outstanding">$0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Collected</div>
-      <div class="stat-value green" id="stat-collected">$0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Estimates</div>
-      <div class="stat-value" id="stat-estimates">0</div>
-    </div>
+    <div class="stat-card"><div class="stat-label">Total Documents</div><div class="stat-value teal"  id="stat-total">0</div></div>
+    <div class="stat-card"><div class="stat-label">Outstanding</div>    <div class="stat-value coral" id="stat-outstanding">$0</div></div>
+    <div class="stat-card"><div class="stat-label">Collected</div>      <div class="stat-value green" id="stat-collected">$0</div></div>
+    <div class="stat-card"><div class="stat-label">Estimates</div>      <div class="stat-value"       id="stat-estimates">0</div></div>
   </div>
 
   <div class="filters">
-    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
-    <button class="filter-btn" onclick="setFilter('invoice', this)">Invoices</button>
-    <button class="filter-btn" onclick="setFilter('estimate', this)">Estimates</button>
-    <button class="filter-btn" onclick="setFilter('unpaid', this)">Unpaid</button>
-    <button class="filter-btn" onclick="setFilter('paid', this)">Paid</button>
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('invoice',this)">Invoices</button>
+    <button class="filter-btn" onclick="setFilter('estimate',this)">Estimates</button>
+    <button class="filter-btn" onclick="setFilter('unpaid',this)">Unpaid</button>
+    <button class="filter-btn" onclick="setFilter('paid',this)">Paid</button>
     <input class="search-input" type="text" placeholder="Search client or #..." oninput="setSearch(this.value)">
   </div>
 
   <div class="table-wrap">
     <table>
-      <thead>
-        <tr>
-          <th>Number</th>
-          <th>Type</th>
-          <th>Client</th>
-          <th>Date</th>
-          <th>Amount</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
+      <thead><tr><th>Number</th><th>Type</th><th>Client</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
       <tbody id="doc-table-body"></tbody>
     </table>
   </div>
@@ -172,31 +74,18 @@
 <div class="modal-overlay" id="new-doc-modal">
   <div class="modal">
     <div class="modal-header">
-      <h2 class="modal-title" id="new-doc-title">New Invoice</h2>
+      <div><div class="modal-title" id="new-doc-title">New Invoice</div></div>
       <button class="modal-close" onclick="closeModal('new-doc-modal')">✕</button>
     </div>
     <div class="modal-body">
-      <div class="form-group">
-        <label>Type</label>
-        <select id="nd-type" onchange="updateDocTitle()">
-          <option value="invoice">Invoice</option>
-          <option value="estimate">Estimate</option>
-        </select>
+      <div class="form-group"><label>Type</label>
+        <select id="nd-type" onchange="updateDocTitle()"><option value="invoice">Invoice</option><option value="estimate">Estimate</option></select>
       </div>
-      <div class="form-group">
-        <label>Client</label>
-        <select id="nd-client">
-          <option value="">— Select client —</option>
-        </select>
+      <div class="form-group"><label>Client</label>
+        <select id="nd-client"><option value="">— Select client —</option></select>
       </div>
-      <div class="form-group">
-        <label>Date</label>
-        <input type="date" id="nd-date">
-      </div>
-      <div class="form-group">
-        <label>Notes (optional)</label>
-        <textarea id="nd-notes" placeholder="Any notes for this document..."></textarea>
-      </div>
+      <div class="form-group"><label>Date</label><input type="date" id="nd-date"></div>
+      <div class="form-group"><label>Notes (optional)</label><textarea id="nd-notes" placeholder="Any notes for this document..."></textarea></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeModal('new-doc-modal')">Cancel</button>
@@ -205,34 +94,32 @@
   </div>
 </div>
 
+<!-- Onboarding Modal -->
+<div class="modal-overlay" id="onboard-modal" style="z-index:200">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Welcome — set up your info</div>
+        <div class="modal-subtitle">Stored locally on your device only. Update anytime in Settings.</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="ob-name" placeholder="Your Name"></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="ob-email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="ob-phone" placeholder="555-555-5555"></div>
+      <div class="form-group"><label>Address</label><input type="text" id="ob-address" placeholder="123 Main St, City, IL 60000"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveOnboarding(renderTable)">Save & Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="shared.js"></script>
 <script>
-let filter = 'all';
-let search = '';
-
-function getData() {
-  return {
-    docs: JSON.parse(localStorage.getItem('en_docs') || '[]'),
-    clients: JSON.parse(localStorage.getItem('en_clients') || '[]'),
-    settings: JSON.parse(localStorage.getItem('en_settings') || '{"invoiceTerms":"Payment due within 30 days. There will be a 10% interest charge per month on late invoices.","estimateTerms":"This estimate is valid for 30 days. Rates and availability subject to change after this period.","name":"Eric Niccum","email":"eniccum86@gmail.com","phone":"630-675-1445","address":"29W571 Brentwood Ct, Bartlett, IL 60103"}')
-  };
-}
-
-function saveDoc(doc) {
-  const { docs } = getData();
-  const idx = docs.findIndex(d => d.id === doc.id);
-  if (idx >= 0) docs[idx] = doc; else docs.push(doc);
-  localStorage.setItem('en_docs', JSON.stringify(docs));
-}
-
-function formatMoney(n) {
-  return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function formatDate(s) {
-  if (!s) return '';
-  const [y, m, d] = s.split('-');
-  return `${m}/${d}/${y}`;
-}
+let filter = 'all', search = '';
 
 function setFilter(f, el) {
   filter = f;
@@ -240,127 +127,84 @@ function setFilter(f, el) {
   el.classList.add('active');
   renderTable();
 }
-
-function setSearch(v) {
-  search = v.toLowerCase();
-  renderTable();
-}
+function setSearch(v) { search = v.toLowerCase(); renderTable(); }
 
 function renderTable() {
-  const { docs, clients } = getData();
+  const docs = getDocs(), clients = getClients();
   const tbody = document.getElementById('doc-table-body');
-
-  let filtered = docs.filter(d => {
-    if (filter === 'invoice') return d.type === 'invoice';
+  let rows = docs.filter(d => {
+    if (filter === 'invoice')  return d.type === 'invoice';
     if (filter === 'estimate') return d.type === 'estimate';
-    if (filter === 'unpaid') return d.type === 'invoice' && d.status !== 'paid';
-    if (filter === 'paid') return d.status === 'paid';
+    if (filter === 'unpaid')   return d.type === 'invoice' && d.status !== 'paid';
+    if (filter === 'paid')     return d.status === 'paid';
     return true;
   });
+  if (search) rows = rows.filter(d => {
+    const c = clients.find(c => c.id === d.clientId);
+    return d.number?.toLowerCase().includes(search) || c?.name?.toLowerCase().includes(search);
+  });
+  rows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-  if (search) {
-    filtered = filtered.filter(d => {
-      const client = clients.find(c => c.id === d.clientId);
-      return d.number?.toLowerCase().includes(search) || client?.name?.toLowerCase().includes(search);
-    });
-  }
-
-  filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📄</div><div class="empty-title">No documents yet</div><p>Create your first invoice or estimate to get started.</p></div></td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = filtered.map(doc => {
+  tbody.innerHTML = rows.length ? rows.map(doc => {
     const client = clients.find(c => c.id === doc.clientId);
-    const total = (doc.lineItems || []).reduce((s, i) => s + (i.qty * i.price), 0);
     const statusLabel = doc.type === 'estimate' ? 'draft' : (doc.status || 'unpaid');
-    return `
-      <tr>
-        <td class="doc-number">${doc.number || '—'}</td>
-        <td><span class="doc-type ${doc.type}">${doc.type}</span></td>
-        <td>${client?.name || '—'}</td>
-        <td>${formatDate(doc.date)}</td>
-        <td class="amount">${formatMoney(total)}</td>
-        <td><span class="status-badge ${statusLabel}">${statusLabel}</span></td>
-        <td>
-          <div class="actions">
-            <a href="editor.html?id=${doc.id}" class="btn btn-ghost btn-sm">Edit</a>
-            <a href="preview.html?id=${doc.id}" target="_blank" class="btn btn-ghost btn-sm">View</a>
-            ${doc.type === 'invoice' && doc.status !== 'paid' ? `<button class="btn btn-sm" style="background:#dcfce7;color:#16a34a;border:none;cursor:pointer" onclick="markPaid('${doc.id}')">✓ Paid</button>` : ''}
-            <button class="btn btn-ghost btn-sm" style="color:var(--red);border-color:#fee2e2" onclick="deleteDoc('${doc.id}')">✕</button>
-          </div>
-        </td>
-      </tr>`;
-  }).join('');
+    return `<tr>
+      <td class="doc-number">${escHtml(doc.number || '—')}</td>
+      <td><span class="doc-type ${doc.type}">${doc.type}</span></td>
+      <td>${escHtml(client?.name || '—')}</td>
+      <td>${fmtDate(doc.date)}</td>
+      <td class="amount">${fmtMoney(docTotal(doc))}</td>
+      <td><span class="status-badge ${statusLabel}">${statusLabel}</span></td>
+      <td><div class="actions">
+        <a href="editor.html?id=${doc.id}" class="btn btn-ghost btn-sm" title="Edit"><i class="fa-solid fa-pen"></i></a>
+        <a href="preview.html?id=${doc.id}" target="_blank" class="btn btn-ghost btn-sm" title="Preview"><i class="fa-solid fa-eye"></i></a>
+        ${doc.type === 'invoice' && doc.status !== 'paid' ? `<button class="btn btn-success btn-sm" onclick="markPaid('${doc.id}')"><i class="fa-solid fa-check"></i> Paid</button>` : ''}
+        <button class="btn btn-danger btn-sm" onclick="deleteDoc('${doc.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="7"><div class="empty-state">
+    <div class="empty-icon"><i class="fa-regular fa-file-lines"></i></div>
+    <div class="empty-title">No documents yet</div>
+    <p class="empty-text">Create your first invoice or estimate above.</p>
+  </div></td></tr>`;
 
-  // Stats
-  const allDocs = docs;
-  document.getElementById('stat-total').textContent = allDocs.length;
-  document.getElementById('stat-estimates').textContent = allDocs.filter(d => d.type === 'estimate').length;
-  const invoices = allDocs.filter(d => d.type === 'invoice');
-  const outstanding = invoices.filter(d => d.status !== 'paid').reduce((s, d) => s + (d.lineItems || []).reduce((a, i) => a + i.qty * i.price, 0), 0);
-  const collected = invoices.filter(d => d.status === 'paid').reduce((s, d) => s + (d.lineItems || []).reduce((a, i) => a + i.qty * i.price, 0), 0);
-  document.getElementById('stat-outstanding').textContent = formatMoney(outstanding);
-  document.getElementById('stat-collected').textContent = formatMoney(collected);
+  const invoices = docs.filter(d => d.type === 'invoice');
+  document.getElementById('stat-total').textContent       = docs.length;
+  document.getElementById('stat-estimates').textContent   = docs.filter(d => d.type === 'estimate').length;
+  document.getElementById('stat-outstanding').textContent = fmtMoney(invoices.filter(d => d.status !== 'paid').reduce((s,d) => s + docTotal(d), 0));
+  document.getElementById('stat-collected').textContent   = fmtMoney(invoices.filter(d => d.status === 'paid').reduce((s,d) => s + docTotal(d), 0));
 }
 
 function markPaid(id) {
-  const { docs } = getData();
-  const doc = docs.find(d => d.id === id);
-  if (doc) { doc.status = 'paid'; localStorage.setItem('en_docs', JSON.stringify(docs)); renderTable(); }
+  const docs = getDocs(), doc = docs.find(d => d.id === id);
+  if (doc) { doc.status = 'paid'; saveDocs(docs); renderTable(); showToast('Marked as paid ✓'); }
 }
-
 function deleteDoc(id) {
   if (!confirm('Delete this document?')) return;
-  const { docs } = getData();
-  localStorage.setItem('en_docs', JSON.stringify(docs.filter(d => d.id !== id)));
-  renderTable();
+  saveDocs(getDocs().filter(d => d.id !== id)); renderTable();
 }
-
 function openNewDoc(type) {
-  const { clients } = getData();
-  const sel = document.getElementById('nd-client');
-  sel.innerHTML = '<option value="">— Select client —</option>' + clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  const clients = getClients();
+  document.getElementById('nd-client').innerHTML = '<option value="">— Select client —</option>' + clients.map(c => `<option value="${c.id}">${escHtml(c.name)}</option>`).join('');
   document.getElementById('nd-type').value = type;
   document.getElementById('nd-date').value = new Date().toISOString().split('T')[0];
   document.getElementById('nd-notes').value = '';
-  updateDocTitle();
-  document.getElementById('new-doc-modal').classList.add('open');
+  updateDocTitle(); openModal('new-doc-modal');
 }
-
 function updateDocTitle() {
-  const t = document.getElementById('nd-type').value;
-  document.getElementById('new-doc-title').textContent = t === 'invoice' ? 'New Invoice' : 'New Estimate';
+  document.getElementById('new-doc-title').textContent = document.getElementById('nd-type').value === 'invoice' ? 'New Invoice' : 'New Estimate';
 }
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
-
-function generateNumber(type) {
-  const { docs } = getData();
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const existing = docs.filter(d => d.type === type && d.number?.startsWith(type === 'invoice' ? 'INV' : 'EST'));
-  const seq = String(existing.length + 1).padStart(3, '0');
-  return (type === 'invoice' ? 'INV' : 'EST') + `-${y}${m}-${seq}`;
-}
-
 function createDocument() {
   const type = document.getElementById('nd-type').value;
   const clientId = document.getElementById('nd-client').value;
-  const date = document.getElementById('nd-date').value;
-  const notes = document.getElementById('nd-notes').value;
   if (!clientId) { alert('Please select a client.'); return; }
-  const doc = { id: Date.now().toString(), type, clientId, date, notes, status: 'unpaid', number: generateNumber(type), lineItems: [], termsOverride: '' };
-  saveDoc(doc);
-  closeModal('new-doc-modal');
+  const doc = { id: Date.now().toString(), type, clientId, date: document.getElementById('nd-date').value, notes: document.getElementById('nd-notes').value, status: 'unpaid', number: generateDocNumber(type), lineItems: [], termsOverride: '' };
+  upsertDoc(doc); closeModal('new-doc-modal');
   window.location.href = `editor.html?id=${doc.id}`;
 }
 
+setNavTitle();
+checkOnboarding(renderTable);
 renderTable();
 </script>
 </body>
