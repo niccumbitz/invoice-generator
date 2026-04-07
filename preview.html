@@ -337,9 +337,11 @@ render();
 
 function smartPrint() {
   const doc = document.getElementById('doc');
-  const onePageHeight = 1056;
+  const onePageHeight = 1060;
   const isOnePage = doc.scrollHeight <= onePageHeight;
-  if (isOnePage) doc.style.height = '100vh';
+  if (isOnePage) {
+    doc.style.height = '100vh';
+  }
   window.print();
   doc.style.height = '';
 }
