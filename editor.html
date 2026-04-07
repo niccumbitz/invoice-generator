@@ -144,7 +144,7 @@ function renderLineItems() {
   document.getElementById('line-items-body').innerHTML = items.map((item, i) => `
     <tr>
       <td class="col-item"><input type="text" value="${escHtml(item.title || '')}" placeholder="Phase 1 Dev..." oninput="updateItem(${i},'title',this.value)"></td>
-      <td class="col-desc"><input type="text" value="${escHtml(item.desc || '')}" placeholder="Details / sub-items..." oninput="updateItem(${i},'desc',this.value)"></td>
+      <td class="col-desc"><textarea placeholder="Details / sub-items..." oninput="updateItem(${i},'desc',this.value)" rows="2" style="resize:vertical;min-height:36px;">${escHtml(item.desc || '')}</textarea></td>
       <td class="col-qty"><input type="number" value="${item.qty || ''}" placeholder="1" min="0" step="0.5" oninput="updateItem(${i},'qty',this.value)"></td>
       <td class="col-price"><input type="number" value="${item.price || ''}" placeholder="0.00" min="0" step="0.01" oninput="updateItem(${i},'price',this.value)"></td>
       <td class="col-total">${fmtMoney((item.qty||0)*(item.price||0))}</td>
