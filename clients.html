@@ -116,7 +116,7 @@ function saveClient() {
     const idx = clients.findIndex(c => c.id === editId);
     if (idx >= 0) clients[idx] = { ...clients[idx], ...data };
   } else {
-    clients.push({ id: Date.now().toString(), ...data });
+    clients.push({ id: uid(), ...data });
   }
   saveClients(clients);
   closeModal('client-modal');

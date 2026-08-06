@@ -125,6 +125,15 @@
   .paid-stamp { position: absolute; top: 80px; right: 48px; border: 5px solid var(--green); border-radius: 4px; padding: 5px 18px; transform: rotate(-8deg); opacity: 0.15; pointer-events: none; }
   .paid-stamp span { font-size: 2.6rem; font-weight: 900; color: var(--green); letter-spacing: 0.15em; }
 
+  /* BILLING SUMMARY — deposit / credit / payment lines */
+  .doc-type-sub { font-size: 11px; font-weight: 800; color: var(--coral); letter-spacing: 0.14em;
+                  text-transform: uppercase; text-align: right; margin-top: 4px; }
+  .sum-line.credit span:last-child { color: var(--coral); }
+  .sum-line.rule { border-bottom: 2px solid var(--black); border-top: 1px solid var(--gray-light);
+                   padding-top: 8px; font-weight: 800; color: var(--black); }
+  .sum-note { font-size: 11px; color: var(--gray); font-weight: 500; text-align: right;
+              margin: 6px 0 0; font-style: italic; }
+
   @page {
     margin: 0;
     size: letter portrait;
@@ -195,8 +204,10 @@ function e(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
 }
 
-// Pulls section templates from Settings and substitutes {placeholders}.
+// A frozen snapshot wins over live Settings — a sent estimate must not rewrite
+// itself. Only draft estimates render from the current templates.
 function buildEstimateTerms(doc, settings, client) {
+  if (doc.termsSnapshot) return doc.termsSnapshot.sections || [];
   const vars = termVars(doc, settings, client);
   return getEstimateSections(settings).map(s => ({
     title: fillTemplate(s.title, vars),
@@ -212,7 +223,11 @@ function render() {
   const client    = clients.find(c => c.id === doc.clientId) || {};
   const items     = doc.lineItems || [];
   const isInvoice = doc.type === 'invoice';
-  const total     = docTotal(doc);
+  const total     = docSubtotal(doc);
+  const amountDue = docAmountDue(doc);
+  const paid      = docPaid(doc);
+  const balance   = docBalance(doc);
+  const status    = docStatus(doc);
   const rawTerms  = doc.termsOverride || (isInvoice ? (settings.invoiceTerms || INV_TERMS_DEFAULT) : '');
   const terms     = fillTemplate(rawTerms, termVars(doc, settings, client));
 
@@ -235,20 +250,52 @@ function render() {
   }).join('') : `<tr><td colspan="5" style="padding:24px;text-align:center;color:#9ca3af;font-style:italic;font-size:13px">No line items</td></tr>`;
 
   const notesHtml = doc.notes ? `<div class="notes-box"><div class="notes-title">Notes</div><div class="notes-text">${e(doc.notes)}</div></div>` : '';
-  const paidStamp = (isInvoice && doc.status === 'paid') ? `<div class="paid-stamp"><span>PAID</span></div>` : '';
+  const paidStamp = (isInvoice && status === 'paid') ? `<div class="paid-stamp"><span>PAID</span></div>` : '';
   const clientDetails = [client.phone, client.email, client.address].filter(Boolean).join('<br>');
+
+  // Adjustment lines between the subtotal and the amount actually owed.
+  const sumLines = [];
+  if (isInvoice) {
+    if (doc.billingMode === 'deposit') {
+      sumLines.push({ label: `Deposit due now (${Number(doc.depositPct) || 0}% of subtotal)`, amount: amountDue });
+    }
+    (doc.credits || []).forEach(c => {
+      if (Number(c.amount)) sumLines.push({ label: c.label || `Less payment received (${c.number || ''})`, amount: -Math.abs(Number(c.amount)), credit: true });
+    });
+    if (paid > 0.005 && balance > 0.005) {
+      sumLines.push({ label: 'Payments received on this invoice', amount: -paid, credit: true });
+    }
+  }
+
+  // A settled invoice should still show what it billed — "$0.00" makes the
+  // document useless as a record. The PAID stamp carries the "settled" signal.
+  const settled = isInvoice && status === 'paid';
+  const headlineAmount = settled ? amountDue : balance;
+  const sumLinesHtml = sumLines.map(l =>
+    `<div class="subtotal-line sum-line${l.credit ? ' credit' : ''}"><span class="lbl">${e(l.label)}</span><span>${l.amount < 0 ? '−' : ''}${fmtMoney(Math.abs(l.amount))}</span></div>`
+  ).join('');
+
+  const dueLabel = settled ? 'Amount Paid'
+                 : doc.billingMode === 'deposit' ? 'Deposit Due'
+                 : doc.billingMode === 'balance' ? 'Balance Due'
+                 : (paid > 0.005 ? 'Balance Due' : 'Amount Due');
 
   let bottomSection;
   if (isInvoice) {
+    // Where a balance invoice's deposit came from, in plain language.
+    const creditNote = (doc.credits || []).length
+      ? `<p class="sum-note">Prior payments credited above were received against ${e((doc.credits || []).map(c => c.number).filter(Boolean).join(', '))}.</p>`
+      : '';
     bottomSection = `
+      ${creditNote}
       <div class="payment-bar">
         <div class="pay-method">
           <div class="bar-pill-teal">Payment Method:</div>
           <div class="pay-value">Check made out to ${e(settings.name)}</div>
         </div>
         <div class="grand-total-block">
-          <div class="bar-pill-teal">Grand Total:</div>
-          <div class="grand-value">${fmtMoney(total)}</div>
+          <div class="bar-pill-teal">${e(dueLabel)}:</div>
+          <div class="grand-value">${fmtMoney(headlineAmount)}</div>
         </div>
       </div>
       <div class="sig-row">
@@ -275,7 +322,9 @@ function render() {
         </div>`;
     }
 
-    const closing = fillTemplate(getEstimateClosing(settings), termVars(doc, settings, client));
+    const closing = doc.termsSnapshot
+      ? (doc.termsSnapshot.closing || '')
+      : fillTemplate(getEstimateClosing(settings), termVars(doc, settings, client));
     const closingHtml = closing
       ? `<div class="terms-box" style="margin-top:12px"><div class="terms-text">${e(closing)}</div></div>`
       : '';
@@ -307,7 +356,11 @@ function render() {
           <div class="brand-role">Contractor</div>
         </div>
       </div>
-      <div class="doc-type-word">${isInvoice ? 'INVOICE' : 'ESTIMATE'}</div>
+      <div>
+        <div class="doc-type-word">${isInvoice ? 'INVOICE' : 'ESTIMATE'}</div>
+        ${isInvoice && doc.billingMode === 'deposit' ? `<div class="doc-type-sub">Deposit Invoice</div>` : ''}
+        ${isInvoice && doc.billingMode === 'balance' ? `<div class="doc-type-sub">Final Invoice</div>` : ''}
+      </div>
     </div>
     <div class="header-rule"><div class="rule-dash"></div><div class="rule-mid"></div><div class="rule-dash"></div></div>
     <div class="bill-row">
@@ -332,7 +385,10 @@ function render() {
       <tbody>${itemRows}</tbody>
     </table>
     <div class="subtotal-wrap">
-      <div><div class="subtotal-line"><span class="lbl">Sub Total:</span><span>${fmtMoney(total)}</span></div></div>
+      <div>
+        <div class="subtotal-line"><span class="lbl">Sub Total:</span><span>${fmtMoney(total)}</span></div>
+        ${sumLinesHtml}
+      </div>
     </div>
     ${bottomSection}
     <div class="doc-bottom">

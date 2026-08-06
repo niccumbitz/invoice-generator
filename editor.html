@@ -39,6 +39,33 @@
   .add-line-btn:hover { border-color: var(--teal); color: var(--teal); }
 
   .terms-hint { font-size: 12px; color: var(--gray); margin-top: 6px; font-weight: 500; }
+
+  /* BILLING */
+  .hint { font-size: 12px; color: var(--gray); font-weight: 500; line-height: 1.6; }
+  .mode-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .mode-btn { flex: 1; min-width: 150px; text-align: left; padding: 11px 14px; border-radius: 8px; cursor: pointer;
+              border: 1.5px solid var(--gray-light); background: #fff; font-family: 'Nunito', sans-serif; }
+  .mode-btn:hover { border-color: var(--teal); }
+  .mode-btn.active { border-color: var(--teal); background: #edf7fb; }
+  .mode-btn b { display: block; font-size: 13px; font-weight: 800; color: var(--black); }
+  .mode-btn span { font-size: 11.5px; color: var(--gray); font-weight: 500; }
+
+  .ledger { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  .ledger th { text-align: left; font-size: 10.5px; font-weight: 800; color: var(--gray); text-transform: uppercase;
+               letter-spacing: 0.07em; padding: 6px 6px; border-bottom: 1.5px solid var(--gray-light); }
+  .ledger td { padding: 5px 4px; vertical-align: middle; }
+  .ledger td input, .ledger td select { padding: 7px 9px; font-size: 13px; }
+  .ledger .r { text-align: right; }
+  .ledger-empty { font-size: 12.5px; color: var(--gray); font-style: italic; padding: 10px 4px; font-weight: 500; }
+
+  .credit-row { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+                padding: 9px 12px; border: 1px solid var(--gray-light); border-radius: 7px; margin-bottom: 6px; font-size: 13px; }
+  .credit-row .amt { font-weight: 800; color: var(--coral); white-space: nowrap; }
+  .warn-box { background: #fef3c7; border-left: 3px solid #d97706; padding: 10px 13px; border-radius: 0 4px 4px 0;
+              font-size: 12.5px; color: #78350f; font-weight: 500; line-height: 1.55; margin-top: 10px; }
+  .total-line.due  { color: var(--black); font-weight: 800; }
+  .total-line.cred span:last-child { color: var(--coral); }
+  .src-link { font-size: 12px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -60,10 +87,24 @@
       <span class="doc-number-display" id="doc-number-display"></span>
       <span class="doc-type-badge" id="doc-type-badge"></span>
     </div>
-    <div id="paid-toggle-wrap" style="display:none" class="toggle-wrap">
-      <span class="toggle-label">Mark as Paid</span>
-      <label class="toggle"><input type="checkbox" id="paid-toggle" onchange="togglePaid()"><span class="slider"></span></label>
+    <div id="est-status-wrap" style="display:none">
+      <label style="font-size:12px;font-weight:700;color:var(--gray);margin-right:8px">Status</label>
+      <select id="e-est-status" onchange="setEstStatus()" style="width:auto;display:inline-block"></select>
     </div>
+  </div>
+
+  <!-- Terms lock -->
+  <div class="section" id="terms-lock" style="display:none">
+    <div class="section-title">Terms Lock</div>
+    <div id="lock-body"></div>
+  </div>
+
+  <!-- Estimate → invoice -->
+  <div class="section" id="est-billing" style="display:none">
+    <div class="section-title">Billing</div>
+    <p class="hint" id="est-billing-hint"></p>
+    <div id="est-invoice-list" style="margin:12px 0"></div>
+    <button class="btn btn-teal" onclick="location.href='index.html?convert=' + docId"><i class="fa-solid fa-file-invoice-dollar"></i> Create Invoice from this Estimate</button>
   </div>
 
   <div class="section">
@@ -93,11 +134,45 @@
     </table>
     <button class="add-line-btn" onclick="addLineItem()"><i class="fa-solid fa-plus"></i> Add Line Item</button>
     <div class="totals-row">
-      <div class="totals-box">
-        <div class="total-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
-        <div class="total-line"><span>Total</span><span id="grand-total">$0.00</span></div>
-      </div>
+      <div class="totals-box" id="totals-box"></div>
     </div>
+  </div>
+
+  <!-- Invoice billing -->
+  <div class="section" id="inv-billing" style="display:none">
+    <div class="section-title">Billing Mode</div>
+    <div class="mode-row" id="mode-row">
+      <button class="mode-btn" data-mode="full"    onclick="setMode('full')"><b>Full Amount</b><span>Bill the entire subtotal</span></button>
+      <button class="mode-btn" data-mode="deposit" onclick="setMode('deposit')"><b>Deposit</b><span>Bill a percentage up front</span></button>
+      <button class="mode-btn" data-mode="balance" onclick="setMode('balance')"><b>Final / Balance</b><span>Full scope, less what's been paid</span></button>
+    </div>
+
+    <div class="form-group" id="deposit-pct-wrap" style="display:none;max-width:220px">
+      <label>Deposit Percentage</label>
+      <input type="number" id="e-deposit-pct" min="1" max="100" step="1" oninput="setDepositPct(this.value)">
+    </div>
+
+    <div id="credits-wrap" style="display:none">
+      <div class="section-title" style="margin-top:1.25rem">Credits Applied</div>
+      <p class="hint">Payments already received on other invoices for this project. These reduce the amount due.</p>
+      <div id="credits-list" style="margin-top:10px"></div>
+      <button class="btn btn-ghost btn-sm" onclick="refreshCredits()"><i class="fa-solid fa-rotate"></i> Re-sync from linked invoices</button>
+    </div>
+
+    <div id="source-wrap" style="display:none;margin-top:14px">
+      <p class="hint">Created from estimate <a class="src-link" id="source-link" href="#"></a></p>
+    </div>
+  </div>
+
+  <!-- Payments -->
+  <div class="section" id="payments-section" style="display:none">
+    <div class="section-title">Payments Received</div>
+    <table class="ledger">
+      <thead><tr><th style="width:150px">Date</th><th style="width:140px">Amount</th><th>Method / Note</th><th style="width:40px"></th></tr></thead>
+      <tbody id="payments-body"></tbody>
+    </table>
+    <button class="add-line-btn" onclick="addPayment()"><i class="fa-solid fa-plus"></i> Record a Payment</button>
+    <p class="hint" style="margin-top:10px"><i class="fa-solid fa-circle-info"></i> Status is derived from what's been paid — unpaid, partial, or paid. There's no manual override, so the badge can't disagree with the ledger.</p>
   </div>
 
   <div class="section">
@@ -133,10 +208,192 @@ function load() {
   document.getElementById('e-terms').value  = doc.termsOverride || '';
 
   if (doc.type === 'invoice') {
-    document.getElementById('paid-toggle-wrap').style.display = 'flex';
-    document.getElementById('paid-toggle').checked = doc.status === 'paid';
+    if (!doc.billingMode) doc.billingMode = 'full';
+    if (!Array.isArray(doc.payments)) doc.payments = [];
+    if (!Array.isArray(doc.credits))  doc.credits  = [];
+    document.getElementById('inv-billing').style.display      = 'block';
+    document.getElementById('payments-section').style.display = 'block';
+    renderBilling();
+    renderPayments();
+    renderSourceLink();
+  } else {
+    if (!doc.estimateStatus) doc.estimateStatus = 'draft';
+    const wrap = document.getElementById('est-status-wrap');
+    wrap.style.display = 'block';
+    document.getElementById('e-est-status').innerHTML = ESTIMATE_STATUSES
+      .map(s => `<option value="${s}"${s === doc.estimateStatus ? ' selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`).join('');
+    document.getElementById('est-billing').style.display = 'block';
+    document.getElementById('terms-lock').style.display = 'block';
+    renderEstimateBilling();
+    renderTermsLock();
   }
   renderLineItems();
+}
+
+// ── TERMS LOCK (estimate) ────────────────────
+function renderTermsLock() {
+  const snap = doc.termsSnapshot;
+  const el = document.getElementById('lock-body');
+  if (!snap) {
+    el.innerHTML = `<p class="hint">Terms are <b>live</b> — this estimate renders from your current Settings, and changing them will change this document. Terms lock automatically when you move it out of Draft.</p>
+      <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="lockTerms()"><i class="fa-solid fa-lock"></i> Lock Terms Now</button>`;
+    return;
+  }
+  const stale = snapshotIsStale(doc);
+  el.innerHTML = `
+    <p class="hint"><i class="fa-solid fa-lock" style="color:var(--teal)"></i>
+      Terms locked ${fmtDate((snap.at || '').slice(0,10))} at a ${snap.depositPct}% deposit on ${fmtMoney(snap.subtotal)}.
+      Settings changes no longer affect this estimate.</p>
+    ${stale ? `<div class="warn-box"><i class="fa-solid fa-triangle-exclamation"></i>
+      Line items now total <b>${fmtMoney(docSubtotal(doc))}</b>, but the locked terms still quote <b>${fmtMoney(snap.subtotal)}</b>.
+      Re-lock to update the wording, or revert the line items.</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn ${stale ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="lockTerms()"><i class="fa-solid fa-rotate"></i> Re-lock from current Settings</button>
+      <button class="btn btn-ghost btn-sm" onclick="unlockTerms()"><i class="fa-solid fa-lock-open"></i> Unlock</button>
+    </div>`;
+}
+
+function lockTerms() {
+  const client = getClients().find(c => c.id === doc.clientId) || {};
+  doc.termsSnapshot = snapshotTerms(doc, getSettings(), client);
+  renderTermsLock(); saveDoc(); showToast('Terms locked ✓');
+}
+
+function unlockTerms() {
+  if (!confirm('Unlock terms?\n\nThis estimate will go back to rendering from your current Settings, so future Settings changes will alter what it says.')) return;
+  delete doc.termsSnapshot;
+  renderTermsLock(); saveDoc(); showToast('Terms unlocked');
+}
+
+// ── BILLING (invoice) ────────────────────────
+function renderBilling() {
+  document.querySelectorAll('#mode-row .mode-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === doc.billingMode));
+
+  const isDeposit = doc.billingMode === 'deposit';
+  document.getElementById('deposit-pct-wrap').style.display = isDeposit ? 'block' : 'none';
+  if (isDeposit && !doc.depositPct) doc.depositPct = defaultDepositPct();
+  document.getElementById('e-deposit-pct').value = doc.depositPct || defaultDepositPct();
+
+  const showCredits = doc.billingMode !== 'deposit';
+  document.getElementById('credits-wrap').style.display = showCredits ? 'block' : 'none';
+  if (showCredits) renderCredits();
+  updateTotals();
+}
+
+function setMode(mode) {
+  doc.billingMode = mode;
+  if (mode === 'deposit') { doc.credits = []; doc.depositPct = doc.depositPct || defaultDepositPct(); }
+  if (mode === 'balance' && !(doc.credits || []).length && doc.sourceEstimateId) refreshCredits(true);
+  renderBilling(); scheduleSave();
+}
+
+function setDepositPct(v) {
+  doc.depositPct = Math.min(100, Math.max(0, parseFloat(v) || 0));
+  updateTotals(); scheduleSave();
+}
+
+function renderCredits() {
+  const list = doc.credits || [];
+  document.getElementById('credits-list').innerHTML = list.length ? list.map((c, i) => `
+    <div class="credit-row">
+      <span>${escHtml(c.label || c.number || 'Credit')}${c.date ? ` <span style="color:var(--gray)">· ${fmtDate(c.date)}</span>` : ''}</span>
+      <span style="display:flex;align-items:center;gap:10px">
+        <span class="amt">−${fmtMoney(c.amount)}</span>
+        <button class="del-btn" title="Remove credit" onclick="removeCredit(${i})"><i class="fa-solid fa-xmark"></i></button>
+      </span>
+    </div>`).join('')
+    : `<div class="ledger-empty">No credits applied. Payments received on linked deposit invoices will appear here.</div>`;
+}
+
+function removeCredit(i) { doc.credits.splice(i, 1); renderCredits(); updateTotals(); scheduleSave(); }
+
+function refreshCredits(silent) {
+  if (!doc.sourceEstimateId) {
+    if (!silent) alert('This invoice is not linked to an estimate, so there are no invoices to sync from.');
+    return;
+  }
+  doc.credits = buildEstimateCredits(doc.sourceEstimateId, getDocs()).filter(c => c.docId !== doc.id);
+  if (!silent) { renderCredits(); updateTotals(); scheduleSave(); showToast('Credits re-synced ✓'); }
+}
+
+function renderSourceLink() {
+  if (!doc.sourceEstimateId) return;
+  const est = getDocs().find(d => d.id === doc.sourceEstimateId);
+  if (!est) return;
+  document.getElementById('source-wrap').style.display = 'block';
+  const a = document.getElementById('source-link');
+  a.textContent = est.number;
+  a.href = `editor.html?id=${est.id}`;
+}
+
+// ── PAYMENTS ─────────────────────────────────
+function renderPayments() {
+  const p = doc.payments || [];
+  document.getElementById('payments-body').innerHTML = p.length ? p.map((pay, i) => `
+    <tr>
+      <td><input type="date" value="${escHtml(pay.date || '')}" onchange="updatePayment(${i},'date',this.value)"></td>
+      <td><input type="number" step="0.01" min="0" value="${pay.amount || ''}" oninput="updatePayment(${i},'amount',this.value)"></td>
+      <td><input type="text" value="${escHtml(pay.note || '')}" placeholder="Check #1234, Zelle, etc." oninput="updatePayment(${i},'note',this.value)"></td>
+      <td class="r"><button class="del-btn" onclick="removePayment(${i})"><i class="fa-solid fa-xmark"></i></button></td>
+    </tr>`).join('')
+    : `<tr><td colspan="4" class="ledger-empty">No payments recorded yet.</td></tr>`;
+  updateTotals();
+}
+
+function addPayment() {
+  if (!doc.payments) doc.payments = [];
+  const remaining = docBalance(doc);
+  doc.payments.push({
+    id: uid(),
+    date: new Date().toISOString().split('T')[0],
+    amount: remaining > 0 ? remaining : 0,
+    note: ''
+  });
+  renderPayments(); scheduleSave();
+}
+
+function updatePayment(i, key, val) {
+  if (!doc.payments[i]) return;
+  doc.payments[i][key] = key === 'amount' ? (parseFloat(val) || 0) : val;
+  updateTotals(); scheduleSave();
+}
+
+function removePayment(i) { doc.payments.splice(i, 1); renderPayments(); scheduleSave(); }
+
+// ── BILLING (estimate) ───────────────────────
+function renderEstimateBilling() {
+  const linked = invoicesForEstimate(doc.id);
+  const sub = docSubtotal(doc);
+  const billed = round2(linked.reduce((s, d) => s + docAmountDue(d), 0));
+  const collected = round2(linked.reduce((s, d) => s + docPaid(d), 0));
+
+  document.getElementById('est-billing-hint').innerHTML = linked.length
+    ? `Subtotal <b>${fmtMoney(sub)}</b> · invoiced <b>${fmtMoney(billed)}</b> · collected <b>${fmtMoney(collected)}</b> · uninvoiced <b>${fmtMoney(round2(sub - billed))}</b>`
+    : `No invoices yet. Once this estimate is approved, create a deposit invoice, then a final invoice for the balance.`;
+
+  document.getElementById('est-invoice-list').innerHTML = linked.map(d => `
+    <div class="credit-row">
+      <span><a class="src-link" href="editor.html?id=${d.id}">${escHtml(d.number)}</a>
+        <span style="color:var(--gray)"> · ${escHtml(billingModeLabel(d))} · ${fmtDate(d.date)}</span>
+        <span class="status-badge ${docStatus(d)}" style="margin-left:6px">${docStatus(d)}</span></span>
+      <span class="amt" style="color:var(--black)">${fmtMoney(docAmountDue(d))}</span>
+    </div>`).join('');
+}
+
+function setEstStatus() {
+  doc.estimateStatus = document.getElementById('e-est-status').value;
+  // Leaving draft means the client has seen it — freeze the wording.
+  if (doc.estimateStatus !== 'draft' && !doc.termsSnapshot) {
+    const client = getClients().find(c => c.id === doc.clientId) || {};
+    doc.termsSnapshot = snapshotTerms(doc, getSettings(), client);
+    renderTermsLock();
+    saveDoc();                       // write now — never leave a lock on the debounce
+    showToast('Terms locked for this estimate ✓');
+    return;
+  }
+  renderTermsLock();
+  scheduleSave();
 }
 
 function renderLineItems() {
@@ -160,13 +417,39 @@ function updateItem(i, key, val) {
 }
 
 function updateTotals() {
-  const total = docTotal(doc);
-  document.getElementById('subtotal').textContent   = fmtMoney(total);
-  document.getElementById('grand-total').textContent = fmtMoney(total);
   document.querySelectorAll('#line-items-body tr').forEach((row, i) => {
     const item = doc.lineItems[i];
     if (item) row.querySelector('.col-total').textContent = fmtMoney((item.qty||0)*(item.price||0));
   });
+
+  const sub  = docSubtotal(doc);
+  const due  = docAmountDue(doc);
+  const paid = docPaid(doc);
+  const bal  = docBalance(doc);
+  const lines = [`<div class="total-line"><span>Subtotal</span><span>${fmtMoney(sub)}</span></div>`];
+
+  if (doc.type === 'invoice') {
+    if (doc.billingMode === 'deposit') {
+      lines.push(`<div class="total-line"><span>Deposit (${Number(doc.depositPct) || 0}%)</span><span>${fmtMoney(due)}</span></div>`);
+    }
+    const cred = docCredits(doc);
+    if (cred > 0.005) lines.push(`<div class="total-line cred"><span>Credits applied</span><span>−${fmtMoney(cred)}</span></div>`);
+    // Only show "Amount Due" as a separate step when payments follow it.
+    if (paid > 0.005) {
+      lines.push(`<div class="total-line due"><span>Amount Due</span><span>${fmtMoney(due)}</span></div>`);
+      lines.push(`<div class="total-line cred"><span>Paid to date</span><span>−${fmtMoney(paid)}</span></div>`);
+    }
+    lines.push(`<div class="total-line"><span>${paid > 0.005 ? 'Balance Due' : 'Amount Due'}</span><span>${fmtMoney(bal)}</span></div>`);
+  } else {
+    lines.push(`<div class="total-line"><span>Estimated Total</span><span>${fmtMoney(sub)}</span></div>`);
+  }
+
+  document.getElementById('totals-box').innerHTML = lines.join('');
+
+  const badge = document.getElementById('doc-type-badge');
+  if (badge && doc.type === 'invoice') {
+    badge.textContent = `invoice · ${docStatus(doc)}`;
+  }
 }
 
 function addLineItem() {
@@ -178,11 +461,6 @@ function addLineItem() {
 function removeItem(i) {
   doc.lineItems.splice(i, 1);
   renderLineItems(); scheduleSave();
-}
-
-function togglePaid() {
-  doc.status = document.getElementById('paid-toggle').checked ? 'paid' : 'unpaid';
-  scheduleSave();
 }
 
 let saveTimer = null;
@@ -203,6 +481,7 @@ function saveDoc() {
   doc.number        = document.getElementById('e-number').value;
   doc.notes         = document.getElementById('e-notes').value;
   doc.termsOverride = document.getElementById('e-terms').value;
+  if (doc.type === 'invoice') doc.status = docStatus(doc);   // keep legacy field in sync
   upsertDoc(doc);
   showToast('Saved ✓');
 }

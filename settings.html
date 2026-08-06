@@ -69,6 +69,16 @@
   </div>
 
   <div class="section">
+    <div class="section-title">Billing Defaults</div>
+    <div class="form-group" style="max-width:220px">
+      <label>Default Deposit Percentage</label>
+      <input type="number" id="s-depositPct" min="1" max="100" step="1" placeholder="50" oninput="renderPreview()">
+    </div>
+    <p class="hint">Used when you create a deposit invoice, and by the <code>{deposit}</code> / <code>{balance}</code> placeholders below.</p>
+    <div class="save-row"><button class="btn btn-primary" onclick="save()"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
+  </div>
+
+  <div class="section">
     <div class="section-title">Default Invoice Terms</div>
     <div class="form-group"><textarea id="s-invoiceTerms" rows="4"></textarea></div>
     <div class="save-row"><button class="btn btn-primary" onclick="save()"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
@@ -142,6 +152,7 @@ function load() {
     document.getElementById('s-estimateClosing').value = EST_CLOSING_DEFAULT;
   }
   document.getElementById('s-closing-on').checked = s.estimateClosingEnabled !== false;
+  document.getElementById('s-depositPct').value = defaultDepositPct(s);
 
   renderTokens();
   renderSections();
@@ -157,6 +168,7 @@ function save() {
     .map(x => ({ title: x.title.trim(), body: x.body.trim(), enabled: !!x.enabled }))
     .filter(x => x.title || x.body);
   s.estimateClosingEnabled = document.getElementById('s-closing-on').checked;
+  s.depositPct = Math.min(100, Math.max(1, parseInt(document.getElementById('s-depositPct').value, 10) || 50));
   delete s.estimateTerms; // legacy field, now migrated into estimateSections
   saveSettings(s);
   setNavTitle();
@@ -216,7 +228,8 @@ function resetSections() {
 
 // Preview uses a fake document so placeholders resolve to realistic values.
 function renderPreview() {
-  const s = getSettings();
+  // Reflect unsaved edits (deposit %) in the preview.
+  const s = { ...getSettings(), depositPct: parseInt(document.getElementById('s-depositPct').value, 10) || 50 };
   const sampleDoc = {
     number: 'EST-' + new Date().toISOString().slice(0,7).replace('-','') + '-001',
     date: new Date().toISOString().slice(0,10),
@@ -238,7 +251,10 @@ function renderPreview() {
 }
 
 function exportData() {
-  const data = { docs: getDocs(), clients: getClients(), settings: getSettings() };
+  const data = {
+    docs: getDocs(), clients: getClients(), settings: getSettings(),
+    counters: JSON.parse(localStorage.getItem('en_counters') || '{}')
+  };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -272,11 +288,17 @@ function importData(input) {
           saveClients(merged);
         }
         if (data.settings) saveSettings({ ...getSettings(), ...data.settings });
+        if (data.counters) {   // keep the highest counter from either side
+          const cur = JSON.parse(localStorage.getItem('en_counters') || '{}');
+          Object.keys(data.counters).forEach(k => cur[k] = Math.max(cur[k] || 0, data.counters[k] || 0));
+          localStorage.setItem('en_counters', JSON.stringify(cur));
+        }
       } else {
         // Replace all
         if (data.docs)     saveDocs(data.docs);
         if (data.clients)  saveClients(data.clients);
         if (data.settings) saveSettings(data.settings);
+        if (data.counters) localStorage.setItem('en_counters', JSON.stringify(data.counters));
       }
       load();
       setNavTitle();
@@ -291,7 +313,7 @@ function importData(input) {
 
 function clearData() {
   if (!confirm('This will delete ALL documents, clients, and settings. Are you sure?')) return;
-  ['en_docs','en_clients','en_settings'].forEach(k => localStorage.removeItem(k));
+  ['en_docs','en_clients','en_settings','en_counters'].forEach(k => localStorage.removeItem(k));
   showToast('All data cleared');
   load();
   setNavTitle();

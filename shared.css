@@ -192,9 +192,13 @@ tr:hover td { background: #fafaf8; }
 .doc-type.estimate { background: #fef3c7; color: #92400e; }
 
 .status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-.status-badge.paid   { background: #dcfce7; color: var(--green); }
-.status-badge.unpaid { background: #fee2e2; color: var(--red); }
-.status-badge.draft  { background: #f3f4f6; color: var(--gray); }
+.status-badge.paid     { background: #dcfce7; color: var(--green); }
+.status-badge.unpaid   { background: #fee2e2; color: var(--red); }
+.status-badge.draft    { background: #f3f4f6; color: var(--gray); }
+.status-badge.partial  { background: #fef3c7; color: #b45309; }
+.status-badge.sent     { background: #dbeafe; color: #1d4ed8; }
+.status-badge.approved { background: #dcfce7; color: var(--green); }
+.status-badge.declined { background: #fee2e2; color: var(--red); }
 
 /* ── EMPTY STATE ── */
 .empty-state { text-align: center; padding: 4rem 2rem; color: var(--gray); }

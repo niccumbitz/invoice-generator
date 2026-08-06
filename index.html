@@ -22,6 +22,23 @@
   .search-input:focus { border-color: var(--teal); }
   .doc-number { font-weight: 800; font-size: 13px; }
   .amount { font-weight: 700; }
+  .amount .sub { display: block; font-size: 11px; font-weight: 500; color: var(--gray); }
+  .mode-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+              text-transform: uppercase; color: var(--coral); margin-top: 2px; }
+
+  .mode-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+  .mode-btn { text-align: left; padding: 11px 14px; border-radius: 8px; cursor: pointer;
+              border: 1.5px solid var(--gray-light); background: #fff; font-family: 'Nunito', sans-serif; }
+  .mode-btn:hover { border-color: var(--teal); }
+  .mode-btn.active { border-color: var(--teal); background: #edf7fb; }
+  .mode-btn b { display: block; font-size: 13px; font-weight: 800; color: var(--black); }
+  .mode-btn span { font-size: 11.5px; color: var(--gray); font-weight: 500; }
+  .warn-box { background: #fef3c7; border-left: 3px solid #d97706; padding: 10px 13px; border-radius: 0 4px 4px 0;
+              font-size: 12.5px; color: #78350f; font-weight: 500; line-height: 1.55; margin-top: 10px; }
+  .calc-box { background: #f9fafb; border: 1px solid var(--gray-light); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+  .calc-line { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; font-weight: 600; }
+  .calc-line.cred span:last-child { color: var(--coral); }
+  .calc-line.final { border-top: 1.5px solid var(--gray-light); margin-top: 5px; padding-top: 8px; font-weight: 900; font-size: 15px; color: var(--teal); }
 </style>
 </head>
 <body>
@@ -94,6 +111,69 @@
   </div>
 </div>
 
+<!-- Convert Estimate → Invoice Modal -->
+<div class="modal-overlay" id="convert-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Create Invoice from Estimate</div>
+        <div class="modal-subtitle" id="cv-subtitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('convert-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>What are you billing?</label>
+        <div class="mode-row">
+          <button class="mode-btn" data-mode="deposit" onclick="cvSetMode('deposit')"><b>Deposit</b><span>A percentage up front, before work begins</span></button>
+          <button class="mode-btn" data-mode="balance" onclick="cvSetMode('balance')"><b>Final / Balance</b><span>Full scope, less payments already received</span></button>
+          <button class="mode-btn" data-mode="full"    onclick="cvSetMode('full')"><b>Full Amount</b><span>Bill the whole estimate in one invoice</span></button>
+        </div>
+      </div>
+      <div class="form-group" id="cv-pct-wrap"><label>Deposit Percentage</label>
+        <input type="number" id="cv-pct" min="1" max="100" step="1" oninput="cvRender()">
+      </div>
+      <div class="form-group"><label>Invoice Date</label><input type="date" id="cv-date"></div>
+      <div class="form-group" id="cv-copy-wrap" style="display:none">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:600">
+          <input type="checkbox" id="cv-copy-terms" style="width:auto;margin-top:3px">
+          <span>Copy this estimate's custom terms onto the invoice
+            <span style="display:block;font-size:11.5px;color:var(--gray);font-weight:500;margin-top:2px">
+              Off by default — estimate terms usually contain things like validity windows that don't belong on an invoice.</span>
+          </span>
+        </label>
+      </div>
+      <div id="cv-calc"></div>
+      <div id="cv-warn"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('convert-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="cvCreate()">Create Invoice →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Record Payment Modal -->
+<div class="modal-overlay" id="pay-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Record Payment</div>
+        <div class="modal-subtitle" id="pay-subtitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('pay-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Amount</label><input type="number" id="pay-amount" step="0.01" min="0"></div>
+      <div class="form-group"><label>Date</label><input type="date" id="pay-date"></div>
+      <div class="form-group"><label>Method / Note (optional)</label><input type="text" id="pay-note" placeholder="Check #1234, Zelle, etc."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('pay-modal')">Cancel</button>
+      <button class="btn btn-success" onclick="savePayment()">Record Payment</button>
+    </div>
+  </div>
+</div>
+
 <!-- Onboarding Modal -->
 <div class="modal-overlay" id="onboard-modal" style="z-index:200">
   <div class="modal">
@@ -135,8 +215,8 @@ function renderTable() {
   let rows = docs.filter(d => {
     if (filter === 'invoice')  return d.type === 'invoice';
     if (filter === 'estimate') return d.type === 'estimate';
-    if (filter === 'unpaid')   return d.type === 'invoice' && d.status !== 'paid';
-    if (filter === 'paid')     return d.status === 'paid';
+    if (filter === 'unpaid')   return d.type === 'invoice' && docStatus(d) !== 'paid';
+    if (filter === 'paid')     return d.type === 'invoice' && docStatus(d) === 'paid';
     return true;
   });
   if (search) rows = rows.filter(d => {
@@ -147,18 +227,27 @@ function renderTable() {
 
   tbody.innerHTML = rows.length ? rows.map(doc => {
     const client = clients.find(c => c.id === doc.clientId);
-    const statusLabel = doc.type === 'estimate' ? 'draft' : (doc.status || 'unpaid');
+    const status = docStatus(doc);
+    const isInv  = doc.type === 'invoice';
+    const due    = docAmountDue(doc), bal = docBalance(doc), sub = docSubtotal(doc);
+    // Headline is what the invoice bills; the outstanding balance only when partly paid.
+    const amountCell = isInv
+      ? `${fmtMoney(due)}${status === 'partial' ? `<span class="sub">${fmtMoney(bal)} still due</span>` : ''}`
+      : fmtMoney(sub);
+    const modeTag = isInv && doc.billingMode && doc.billingMode !== 'full'
+      ? `<div class="mode-tag">${doc.billingMode === 'deposit' ? `${Number(doc.depositPct) || 0}% deposit` : 'final'}</div>` : '';
     return `<tr>
-      <td class="doc-number">${escHtml(doc.number || '—')}</td>
+      <td class="doc-number">${escHtml(doc.number || '—')}${modeTag}</td>
       <td><span class="doc-type ${doc.type}">${doc.type}</span></td>
       <td>${escHtml(client?.name || '—')}</td>
       <td>${fmtDate(doc.date)}</td>
-      <td class="amount">${fmtMoney(docTotal(doc))}</td>
-      <td><span class="status-badge ${statusLabel}">${statusLabel}</span></td>
+      <td class="amount">${amountCell}</td>
+      <td><span class="status-badge ${status}">${status}</span></td>
       <td><div class="actions">
         <a href="editor.html?id=${doc.id}" class="btn btn-ghost btn-sm" title="Edit"><i class="fa-solid fa-pen"></i></a>
         <a href="preview.html?id=${doc.id}" target="_blank" class="btn btn-ghost btn-sm" title="Preview"><i class="fa-solid fa-eye"></i></a>
-        ${doc.type === 'invoice' && doc.status !== 'paid' ? `<button class="btn btn-success btn-sm" onclick="markPaid('${doc.id}')"><i class="fa-solid fa-check"></i> Paid</button>` : ''}
+        ${doc.type === 'estimate' ? `<button class="btn btn-teal btn-sm" onclick="openConvert('${doc.id}')" title="Create invoice"><i class="fa-solid fa-file-invoice-dollar"></i> Invoice</button>` : ''}
+        ${isInv && bal > 0.005 ? `<button class="btn btn-success btn-sm" onclick="openPayment('${doc.id}')"><i class="fa-solid fa-check"></i> Pay</button>` : ''}
         <button class="btn btn-danger btn-sm" onclick="deleteDoc('${doc.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button>
       </div></td>
     </tr>`;
@@ -171,17 +260,154 @@ function renderTable() {
   const invoices = docs.filter(d => d.type === 'invoice');
   document.getElementById('stat-total').textContent       = docs.length;
   document.getElementById('stat-estimates').textContent   = docs.filter(d => d.type === 'estimate').length;
-  document.getElementById('stat-outstanding').textContent = fmtMoney(invoices.filter(d => d.status !== 'paid').reduce((s,d) => s + docTotal(d), 0));
-  document.getElementById('stat-collected').textContent   = fmtMoney(invoices.filter(d => d.status === 'paid').reduce((s,d) => s + docTotal(d), 0));
+  // Outstanding = unpaid balances. Collected = money actually received.
+  document.getElementById('stat-outstanding').textContent = fmtMoney(invoices.reduce((s,d) => s + Math.max(0, docBalance(d)), 0));
+  document.getElementById('stat-collected').textContent   = fmtMoney(invoices.reduce((s,d) => s + docPaid(d), 0));
 }
 
-function markPaid(id) {
-  const docs = getDocs(), doc = docs.find(d => d.id === id);
-  if (doc) { doc.status = 'paid'; saveDocs(docs); renderTable(); showToast('Marked as paid ✓'); }
+// ── PAYMENTS ─────────────────────────────────
+let payDocId = null;
+
+function openPayment(id) {
+  const doc = getDocs().find(d => d.id === id);
+  if (!doc) return;
+  payDocId = id;
+  document.getElementById('pay-subtitle').textContent = `${doc.number} — balance ${fmtMoney(docBalance(doc))}`;
+  document.getElementById('pay-amount').value = docBalance(doc).toFixed(2);
+  document.getElementById('pay-date').value   = new Date().toISOString().split('T')[0];
+  document.getElementById('pay-note').value   = '';
+  openModal('pay-modal');
+}
+
+function savePayment() {
+  const amount = parseFloat(document.getElementById('pay-amount').value) || 0;
+  if (amount <= 0) { alert('Enter a payment amount greater than zero.'); return; }
+  const docs = getDocs(), doc = docs.find(d => d.id === payDocId);
+  if (!doc) return;
+  if (!Array.isArray(doc.payments)) doc.payments = [];
+  doc.payments.push({
+    id: uid(),
+    date: document.getElementById('pay-date').value,
+    amount,
+    note: document.getElementById('pay-note').value.trim()
+  });
+  doc.status = docStatus(doc);
+  saveDocs(docs);
+  closeModal('pay-modal');
+  renderTable();
+  showToast(`Payment of ${fmtMoney(amount)} recorded ✓`);
+}
+
+// ── ESTIMATE → INVOICE ───────────────────────
+let cvEstId = null, cvMode = 'deposit';
+
+function openConvert(id) {
+  const est = getDocs().find(d => d.id === id);
+  if (!est) return;
+  if (!(est.lineItems || []).length) { alert('This estimate has no line items to invoice.'); return; }
+  cvEstId = id;
+  const prior = invoicesForEstimate(id);
+  cvMode = prior.length ? 'balance' : 'deposit';
+  document.getElementById('cv-subtitle').textContent =
+    `${est.number} — ${fmtMoney(docSubtotal(est))}${prior.length ? ` · ${prior.length} invoice${prior.length > 1 ? 's' : ''} already issued` : ''}`;
+  const hasCustom = !!(est.termsOverride && est.termsOverride.trim());
+  document.getElementById('cv-copy-wrap').style.display = hasCustom ? 'block' : 'none';
+  document.getElementById('cv-copy-terms').checked = false;
+  // Default to what the estimate promised, not to the current global setting.
+  document.getElementById('cv-pct').value  = agreedDepositPct(est);
+  document.getElementById('cv-date').value = new Date().toISOString().split('T')[0];
+  cvRender();
+  openModal('convert-modal');
+}
+
+function cvSetMode(m) { cvMode = m; cvRender(); }
+
+function cvRender() {
+  document.querySelectorAll('#convert-modal .mode-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === cvMode));
+  document.getElementById('cv-pct-wrap').style.display = cvMode === 'deposit' ? 'block' : 'none';
+
+  const docs = getDocs();
+  const est  = docs.find(d => d.id === cvEstId);
+  if (!est) return;
+  const sub   = docSubtotal(est);
+  const pct   = Math.min(100, Math.max(0, parseFloat(document.getElementById('cv-pct').value) || 0));
+  const prior = invoicesForEstimate(cvEstId, docs);
+  const credits = cvMode === 'balance' ? buildEstimateCredits(cvEstId, docs) : [];
+  const credTotal = round2(credits.reduce((s, c) => s + c.amount, 0));
+  const due = cvMode === 'deposit' ? round2(sub * pct / 100) : round2(sub - credTotal);
+
+  const lines = [`<div class="calc-line"><span>Estimate subtotal</span><span>${fmtMoney(sub)}</span></div>`];
+  if (cvMode === 'deposit') lines.push(`<div class="calc-line"><span>Deposit at ${pct}%</span><span>${fmtMoney(due)}</span></div>`);
+  credits.forEach(c => lines.push(`<div class="calc-line cred"><span>${escHtml(c.label)}</span><span>−${fmtMoney(c.amount)}</span></div>`));
+  lines.push(`<div class="calc-line final"><span>This invoice</span><span>${fmtMoney(due)}</span></div>`);
+  document.getElementById('cv-calc').innerHTML = `<div class="calc-box">${lines.join('')}</div>`;
+
+  // Flag anything that would make the numbers misleading.
+  const warns = [];
+  const unpaidPrior = prior.filter(d => docBalance(d) > 0.005);
+  if (cvMode === 'balance' && unpaidPrior.length) {
+    warns.push(`${unpaidPrior.map(d => d.number).join(', ')} ${unpaidPrior.length > 1 ? 'are' : 'is'} not fully paid, so ${unpaidPrior.length > 1 ? 'those amounts are' : 'that amount is'} not credited here. Record the payment first if it has arrived.`);
+  }
+  if (cvMode === 'full' && prior.length) {
+    warns.push(`This estimate already has ${prior.length} invoice${prior.length > 1 ? 's' : ''}. Billing the full amount again would double-bill your client — "Final / Balance" is probably what you want.`);
+  }
+  if (est.estimateStatus && est.estimateStatus !== 'approved') {
+    warns.push(`This estimate is marked "${est.estimateStatus}", not approved. Invoicing work the client hasn't signed off on is how disputes start.
+      <button class="btn btn-success btn-sm" style="margin-top:8px" onclick="cvApprove()"><i class="fa-solid fa-check"></i> Mark Approved &amp; Continue</button>`);
+  }
+  // Billing a different % than the client agreed to in writing.
+  const agreed = agreedDepositPct(est);
+  if (cvMode === 'deposit' && est.termsSnapshot && Math.abs(pct - agreed) > 0.005) {
+    warns.push(`This estimate's terms promised a <b>${agreed}%</b> deposit. Billing ${pct}% won't match what the client agreed to.`);
+  }
+  if (est.termsSnapshot && snapshotIsStale(est)) {
+    warns.push(`This estimate's locked terms quote ${fmtMoney(est.termsSnapshot.subtotal)} but the line items now total ${fmtMoney(sub)}. Re-lock the estimate's terms before invoicing.`);
+  }
+  if (!est.termsSnapshot) {
+    warns.push(`This estimate's terms aren't locked, so its wording still tracks your Settings and may not match what you sent. Set it to Sent or Approved to freeze it.`);
+  }
+  document.getElementById('cv-warn').innerHTML = warns.map(w => `<div class="warn-box"><i class="fa-solid fa-triangle-exclamation"></i> ${w}</div>`).join('');
+}
+
+// Approve + freeze terms without leaving the modal.
+function cvApprove() {
+  const docs = getDocs(), est = docs.find(d => d.id === cvEstId);
+  if (!est) return;
+  est.estimateStatus = 'approved';
+  if (!est.termsSnapshot) {
+    const client = getClients().find(c => c.id === est.clientId) || {};
+    est.termsSnapshot = snapshotTerms(est, getSettings(), client);
+  }
+  saveDocs(docs);
+  document.getElementById('cv-pct').value = agreedDepositPct(est);
+  cvRender(); renderTable();
+  showToast('Estimate approved — terms locked ✓');
+}
+
+function cvCreate() {
+  const est = getDocs().find(d => d.id === cvEstId);
+  if (!est) return;
+  const copyTerms = document.getElementById('cv-copy-terms').checked;
+  const inv = createInvoiceFromEstimate(est, {
+    billingMode: cvMode,
+    depositPct: parseFloat(document.getElementById('cv-pct').value) || agreedDepositPct(est),
+    date: document.getElementById('cv-date').value,
+    termsOverride: copyTerms ? (est.termsOverride || '') : ''
+  });
+  closeModal('convert-modal');
+  window.location.href = `editor.html?id=${inv.id}`;
 }
 function deleteDoc(id) {
-  if (!confirm('Delete this document?')) return;
-  saveDocs(getDocs().filter(d => d.id !== id)); renderTable();
+  const docs = getDocs(), doc = docs.find(d => d.id === id);
+  if (!doc) return;
+  // Deleting an estimate would orphan its invoices' credit trail — warn first.
+  const linked = doc.type === 'estimate' ? invoicesForEstimate(id, docs) : [];
+  const msg = linked.length
+    ? `Delete ${doc.number}?\n\n${linked.length} invoice${linked.length > 1 ? 's' : ''} (${linked.map(d => d.number).join(', ')}) came from this estimate and will lose the link back to it.`
+    : 'Delete this document?';
+  if (!confirm(msg)) return;
+  saveDocs(docs.filter(d => d.id !== id)); renderTable();
 }
 function openNewDoc(type) {
   const clients = getClients();
@@ -198,7 +424,15 @@ function createDocument() {
   const type = document.getElementById('nd-type').value;
   const clientId = document.getElementById('nd-client').value;
   if (!clientId) { alert('Please select a client.'); return; }
-  const doc = { id: Date.now().toString(), type, clientId, date: document.getElementById('nd-date').value, notes: document.getElementById('nd-notes').value, status: 'unpaid', number: generateDocNumber(type), lineItems: [], termsOverride: '' };
+  const doc = {
+    id: uid(), type, clientId,
+    date: document.getElementById('nd-date').value,
+    notes: document.getElementById('nd-notes').value,
+    number: generateDocNumber(type), lineItems: [], termsOverride: '',
+    ...(type === 'invoice'
+      ? { status: 'unpaid', billingMode: 'full', depositPct: null, credits: [], payments: [] }
+      : { estimateStatus: 'draft' })
+  };
   upsertDoc(doc); closeModal('new-doc-modal');
   window.location.href = `editor.html?id=${doc.id}`;
 }
@@ -206,6 +440,10 @@ function createDocument() {
 setNavTitle();
 checkOnboarding(renderTable);
 renderTable();
+
+// Deep link from the estimate editor's "Create Invoice" button
+const convertId = new URLSearchParams(location.search).get('convert');
+if (convertId) { openConvert(convertId); history.replaceState({}, '', 'index.html'); }
 </script>
 </body>
 </html>
