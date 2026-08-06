@@ -191,19 +191,17 @@
 <script>
 const docId = new URLSearchParams(location.search).get('id');
 
-const INV_TERMS_DEFAULT = 'Please send payment within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoice.';
-
 function e(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
 }
 
-function buildEstimateTerms(doc, total) {
-  const hrs = (doc.lineItems || []).reduce((s, i) => s + (i.qty || 0), 0);
-  return [
-    { title: 'Timeline & Scope',  body: `This project is estimated at ${hrs} hour${hrs !== 1 ? 's' : ''} to complete. If the project requires significantly more time than estimated, work will pause for discussion about additional time allocation or scope adjustment.` },
-    { title: 'Payment Terms',     body: `Payment in full (${fmtMoney(total)}) is due upon project completion. Final invoice will reflect actual hours worked and will be sent upon completion. Payment is due within 30 days of invoice date.` },
-    { title: 'Estimate Validity', body: `This estimate is valid for 30 days from the date above. Rates and availability subject to change after this period.` }
-  ];
+// Pulls section templates from Settings and substitutes {placeholders}.
+function buildEstimateTerms(doc, settings, client) {
+  const vars = termVars(doc, settings, client);
+  return getEstimateSections(settings).map(s => ({
+    title: fillTemplate(s.title, vars),
+    body:  fillTemplate(s.body,  vars)
+  }));
 }
 
 function render() {
@@ -215,7 +213,8 @@ function render() {
   const items     = doc.lineItems || [];
   const isInvoice = doc.type === 'invoice';
   const total     = docTotal(doc);
-  const terms     = doc.termsOverride || (isInvoice ? (settings.invoiceTerms || INV_TERMS_DEFAULT) : '');
+  const rawTerms  = doc.termsOverride || (isInvoice ? (settings.invoiceTerms || INV_TERMS_DEFAULT) : '');
+  const terms     = fillTemplate(rawTerms, termVars(doc, settings, client));
 
   document.title = doc.number;
   document.getElementById('tb-label').textContent = doc.number + (client.name ? ' — ' + client.name : '');
@@ -265,13 +264,22 @@ function render() {
       </div>
       ${notesHtml}`;
   } else {
-    const dynTerms = buildEstimateTerms(doc, total);
-    const termsHtml = doc.termsOverride
-      ? `<div class="terms-box"><div class="terms-title">Terms &amp; Conditions :</div><div class="terms-text">${e(doc.termsOverride)}</div></div>`
-      : `<div class="est-terms">
+    const dynTerms = buildEstimateTerms(doc, settings, client);
+    let termsHtml = '';
+    if (doc.termsOverride) {
+      termsHtml = `<div class="terms-box"><div class="terms-title">Terms &amp; Conditions:</div><div class="terms-text">${e(doc.termsOverride)}</div></div>`;
+    } else if (dynTerms.length) {
+      termsHtml = `<div class="est-terms">
           <div class="est-terms-title">Terms and Conditions:</div>
-          ${dynTerms.map(s => `<div class="est-terms-section"><div class="est-terms-section-title">${e(s.title)}</div><div class="est-terms-section-body">${e(s.body)}</div></div>`).join('')}
+          ${dynTerms.map(s => `<div class="est-terms-section">${s.title ? `<div class="est-terms-section-title">${e(s.title)}</div>` : ''}<div class="est-terms-section-body">${e(s.body)}</div></div>`).join('')}
         </div>`;
+    }
+
+    const closing = fillTemplate(getEstimateClosing(settings), termVars(doc, settings, client));
+    const closingHtml = closing
+      ? `<div class="terms-box" style="margin-top:12px"><div class="terms-text">${e(closing)}</div></div>`
+      : '';
+
     bottomSection = `
       <div class="est-total-wrap">
         <div class="est-total-box">
@@ -280,7 +288,7 @@ function render() {
       </div>
       ${notesHtml}
       ${termsHtml}
-      <div class="terms-box" style="margin-top:12px"><div class="terms-text">Please review this estimate carefully. If you have any questions or would like to discuss the scope, timeline, or pricing, please don't hesitate to reach out. Once approved, work will begin as scheduled.</div></div>`;
+      ${closingHtml}`;
   }
 
   const footerItems = [

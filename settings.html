@@ -12,6 +12,31 @@
   .section-title { font-size: 13px; margin-bottom: 1.25rem; }
   textarea { min-height: 100px; }
   .danger-section { border-color: #fecaca; }
+
+  /* Estimate term section builder */
+  .hint { font-size: 12px; color: var(--gray); font-weight: 500; line-height: 1.6; }
+  .term-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+  .term-card.off { opacity: 0.5; background: #fafafa; }
+  .term-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .term-card-head input[type=text] { flex: 1; font-weight: 700; }
+  .term-card textarea { min-height: 64px; font-size: 13px; }
+  .icon-btn { background: none; border: 1px solid #e5e7eb; border-radius: 6px; width: 28px; height: 28px;
+              cursor: pointer; color: var(--gray); font-size: 12px; flex: none; line-height: 1; }
+  .icon-btn:hover:not(:disabled) { background: #f3f4f6; color: var(--black); }
+  .icon-btn:disabled { opacity: 0.3; cursor: default; }
+  .icon-btn.on { color: var(--teal); border-color: var(--teal); }
+  .icon-btn.del:hover { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+  .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .token { font-family: ui-monospace, Menlo, monospace; font-size: 11px; background: #f3f4f6;
+           border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 7px; cursor: pointer; color: var(--black); }
+  .token:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .toggle-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+  .prev-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-top: 4px; }
+  .prev-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin-bottom: 10px; }
+  .prev-sec-title { font-size: 13px; font-weight: 800; color: var(--teal); margin-bottom: 3px; }
+  .prev-sec-body { font-size: 12px; color: var(--gray); line-height: 1.65; font-weight: 500; margin-bottom: 10px; }
+  .prev-closing { font-size: 12px; color: var(--gray); line-height: 1.65; font-weight: 500;
+                  background: var(--cream, #fdf6e3); border-left: 3px solid var(--coral, #e15b64); padding: 10px 12px; border-radius: 0 4px 4px 0; }
 </style>
 </head>
 <body>
@@ -51,8 +76,28 @@
 
   <div class="section">
     <div class="section-title">Default Estimate Terms</div>
-    <p style="font-size:12px;color:var(--gray);margin-bottom:12px;font-weight:500">Leave blank to auto-generate terms from line item hours and totals.</p>
-    <div class="form-group"><textarea id="s-estimateTerms" rows="4"></textarea></div>
+    <p class="hint">Each block below becomes a titled section on your estimates. Use the placeholders to pull in live numbers &mdash; click one to copy it.</p>
+    <div class="tokens" id="token-list"></div>
+
+    <div id="term-sections"></div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+      <button class="btn btn-ghost" onclick="addSection()"><i class="fa-solid fa-plus"></i> Add Section</button>
+      <button class="btn btn-ghost" onclick="resetSections()"><i class="fa-solid fa-rotate-left"></i> Reset to Defaults</button>
+    </div>
+
+    <div class="section-title" style="margin-top:1.75rem">Closing Paragraph</div>
+    <div class="toggle-row">
+      <input type="checkbox" id="s-closing-on" onchange="renderPreview()">
+      <label for="s-closing-on" style="margin:0;cursor:pointer">Show the highlighted closing paragraph</label>
+    </div>
+    <div class="form-group"><textarea id="s-estimateClosing" rows="3" oninput="renderPreview()"></textarea></div>
+
+    <div class="prev-box">
+      <div class="prev-title">Live Preview <span style="font-weight:600;text-transform:none;letter-spacing:0">(sample: 47 hrs / $4,700.00)</span></div>
+      <div id="terms-preview"></div>
+    </div>
+
     <div class="save-row"><button class="btn btn-primary" onclick="save()"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
   </div>
 
@@ -72,28 +117,124 @@
 
 <script src="shared.js"></script>
 <script>
-const DEFAULTS = {
-  invoiceTerms: 'Please send payment within 30 days of receiving this invoice. There will be a 10% interest charge per month on late invoice.',
-  estimateTerms: ''
-};
+const DEFAULTS = { invoiceTerms: INV_TERMS_DEFAULT };
+const TEXT_FIELDS = ['name','email','phone','address','invoiceTerms','estimateClosing'];
+
+let sections = [];
 
 function load() {
   const s = { ...DEFAULTS, ...getSettings() };
-  ['name','email','phone','address','invoiceTerms','estimateTerms'].forEach(k => {
+  TEXT_FIELDS.forEach(k => {
     const el = document.getElementById('s-' + k);
     if (el) el.value = s[k] || '';
   });
+
+  // Section list: saved array > migrated legacy flat text > defaults
+  if (Array.isArray(s.estimateSections)) {
+    sections = s.estimateSections.map(x => ({ title: x.title || '', body: x.body || '', enabled: x.enabled !== false }));
+  } else if (s.estimateTerms && s.estimateTerms.trim()) {
+    sections = [{ title: 'Terms & Conditions', body: s.estimateTerms.trim(), enabled: true }];
+  } else {
+    sections = EST_TERMS_DEFAULT.map(x => ({ ...x, enabled: true }));
+  }
+
+  if (!document.getElementById('s-estimateClosing').value) {
+    document.getElementById('s-estimateClosing').value = EST_CLOSING_DEFAULT;
+  }
+  document.getElementById('s-closing-on').checked = s.estimateClosingEnabled !== false;
+
+  renderTokens();
+  renderSections();
 }
 
 function save() {
   const s = getSettings();
-  ['name','email','phone','address','invoiceTerms','estimateTerms'].forEach(k => {
+  TEXT_FIELDS.forEach(k => {
     const el = document.getElementById('s-' + k);
     if (el) s[k] = el.value.trim();
   });
+  s.estimateSections = sections
+    .map(x => ({ title: x.title.trim(), body: x.body.trim(), enabled: !!x.enabled }))
+    .filter(x => x.title || x.body);
+  s.estimateClosingEnabled = document.getElementById('s-closing-on').checked;
+  delete s.estimateTerms; // legacy field, now migrated into estimateSections
   saveSettings(s);
   setNavTitle();
   showToast('Settings saved ✓');
+}
+
+// ── Estimate term section builder ────────────
+function renderTokens() {
+  document.getElementById('token-list').innerHTML = TERM_PLACEHOLDERS
+    .map(p => `<span class="token" title="${escHtml(p.desc)}" onclick="copyToken('${p.token}')">${escHtml(p.token)}</span>`)
+    .join('');
+}
+
+function copyToken(t) {
+  navigator.clipboard?.writeText(t);
+  showToast(`${t} copied`);
+}
+
+function renderSections() {
+  document.getElementById('term-sections').innerHTML = sections.map((sec, i) => `
+    <div class="term-card ${sec.enabled ? '' : 'off'}">
+      <div class="term-card-head">
+        <button class="icon-btn ${sec.enabled ? 'on' : ''}" title="${sec.enabled ? 'Hide this section' : 'Show this section'}"
+                onclick="toggleSection(${i})"><i class="fa-solid fa-${sec.enabled ? 'eye' : 'eye-slash'}"></i></button>
+        <input type="text" value="${escHtml(sec.title)}" placeholder="Section heading"
+               oninput="updateSection(${i},'title',this.value)">
+        <button class="icon-btn" title="Move up"   onclick="moveSection(${i},-1)" ${i === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
+        <button class="icon-btn" title="Move down" onclick="moveSection(${i}, 1)" ${i === sections.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>
+        <button class="icon-btn del" title="Delete" onclick="removeSection(${i})"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <textarea rows="3" placeholder="Section text — placeholders like {hours} and {total} are allowed"
+                oninput="updateSection(${i},'body',this.value)">${escHtml(sec.body)}</textarea>
+    </div>`).join('') ||
+    `<p class="hint" style="margin-bottom:10px"><em>No sections — estimates will show no terms block.</em></p>`;
+  renderPreview();
+}
+
+function updateSection(i, key, val) { sections[i][key] = val; renderPreview(); }
+function toggleSection(i)           { sections[i].enabled = !sections[i].enabled; renderSections(); }
+function removeSection(i)           { sections.splice(i, 1); renderSections(); }
+function addSection()               { sections.push({ title: '', body: '', enabled: true }); renderSections(); }
+
+function moveSection(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= sections.length) return;
+  [sections[i], sections[j]] = [sections[j], sections[i]];
+  renderSections();
+}
+
+function resetSections() {
+  if (!confirm('Reset estimate term sections and the closing paragraph to their defaults?')) return;
+  sections = EST_TERMS_DEFAULT.map(x => ({ ...x, enabled: true }));
+  document.getElementById('s-estimateClosing').value = EST_CLOSING_DEFAULT;
+  document.getElementById('s-closing-on').checked = true;
+  renderSections();
+}
+
+// Preview uses a fake document so placeholders resolve to realistic values.
+function renderPreview() {
+  const s = getSettings();
+  const sampleDoc = {
+    number: 'EST-' + new Date().toISOString().slice(0,7).replace('-','') + '-001',
+    date: new Date().toISOString().slice(0,10),
+    lineItems: [{ qty: 27, price: 100 }, { qty: 20, price: 100 }]
+  };
+  const vars = termVars(sampleDoc, s, { name: 'Sample Client' });
+
+  const body = sections.filter(x => x.enabled && (x.title || x.body)).map(x =>
+    `${x.title ? `<div class="prev-sec-title">${escHtml(fillTemplate(x.title, vars))}</div>` : ''}
+     <div class="prev-sec-body">${escHtml(fillTemplate(x.body, vars)).replace(/\n/g,'<br>')}</div>`).join('');
+
+  const closingOn = document.getElementById('s-closing-on').checked;
+  const closingTx = document.getElementById('s-estimateClosing').value.trim();
+  const closing = (closingOn && closingTx)
+    ? `<div class="prev-closing">${escHtml(fillTemplate(closingTx, vars)).replace(/\n/g,'<br>')}</div>` : '';
+
+  document.getElementById('terms-preview').innerHTML =
+    (body || `<div class="prev-sec-body"><em>No sections enabled.</em></div>`) + closing;
 }
 
 function exportData() {
